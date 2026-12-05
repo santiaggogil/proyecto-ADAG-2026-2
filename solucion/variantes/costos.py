@@ -1,0 +1,172 @@
+"""
+costos.py — Variante 1: nodos con costos de participación distintos
+(Proyecto-2026B, Sec 3.4, primera viñeta).
+
+En lugar del cupo fijo k, cada nodo v tiene un costo c_v y la ronda tiene un
+presupuesto de participación P:
+        max f(S)   s.a.   Σ_{v∈S} c_v <= P
+(cobertura máxima con presupuesto, "budgeted maximum coverage").
+
+El voraz simple ya no garantiza (1 - 1/e). Se implementa la versión de
+Khuller, Moss y Naor (1999): se calcula
+  A) el voraz por razón ganancia/costo (cada candidato se revisa una vez: si
+     cabe en lo que queda del presupuesto se agrega, si no, se descarta), y
+  B) el mejor nodo individual que cabe en el presupuesto,
+y se devuelve el mejor de los dos. Garantía: f(S) >= ½(1 - 1/e)·OPT ≈ 0,316·OPT.
+
+Función de eficiencia (τ = costo de una ganancia marginal = O(N)):
+  A) cada iteración descarta o agrega un candidato  -> a lo sumo N iteraciones;
+     cada iteración evalúa la ganancia de los restantes -> a lo sumo N·τ.
+     Total O(N²·τ).
+  B) N evaluaciones de f({v}) -> O(N·τ).
+  T(N) = O(N²·τ) = O(N³) con la cobertura probabilística.
+"""
+from __future__ import annotations
+
+import math
+from itertools import combinations
+
+from .. import modelo, reparto
+from ..seleccion import TOLERANCIA
+
+COTA_KHULLER = 0.5 * (1.0 - 1.0 / math.e)   # ≈ 0.3161
+
+
+def _razon(g: float, c: int) -> float:
+    """Ganancia por unidad de costo. Un nodo de costo 0 se prefiere siempre (razón infinita)."""
+    return math.inf if c == 0 else g / c
+
+
+def voraz_por_razon(crear_estado, candidatos: list[int], costos: list[int], P: int):
+    """
+    Parte A de Khuller. crear_estado() devuelve un estado vacío con
+    ganancia(v), agregar(v) y valor (por ejemplo, modelo.CoberturaProbabilistica).
+    Devuelve (S, valor, gasto, traza).
+    """
+    estado = crear_estado()
+    restantes = [v for v in candidatos if costos[v] <= P]   # los que no caben solos nunca sirven
+    gasto, S, traza = 0, [], []
+    paso = 0
+    while restantes:                                         # <= N iteraciones
+        paso += 1
+        ganancias = {v: estado.ganancia(v) for v in restantes}   # <= N·τ
+        mejor_v, mejor_r = None, -math.inf
+        for v in restantes:
+            r = _razon(ganancias[v], costos[v])
+            if r > mejor_r + TOLERANCIA:
+                mejor_v, mejor_r = v, r
+        restantes.remove(mejor_v)
+        cabe = gasto + costos[mejor_v] <= P
+        if cabe:
+            estado.agregar(mejor_v)
+            S.append(mejor_v)
+            gasto += costos[mejor_v]
+        traza.append({"paso": paso, "ganancias_marginales": ganancias,
+                      "candidato": mejor_v, "razon": mejor_r, "costo": costos[mejor_v],
+                      "agregado": cabe, "gasto_acumulado": gasto,
+                      "utilidad_acumulada": estado.valor})
+    return S, estado.valor, gasto, traza
+
+
+def mejor_individual(crear_estado, candidatos: list[int], costos: list[int], P: int):
+    """Parte B de Khuller: el nodo v con c_v <= P de mayor f({v}). Devuelve (v, valor)."""
+    mejor_v, mejor_val = None, -math.inf
+    for v in candidatos:
+        if costos[v] <= P:
+            val = crear_estado().ganancia(v)                 # f({v}) = ganancia sobre ∅
+            if val > mejor_val + TOLERANCIA:
+                mejor_v, mejor_val = v, val
+    return mejor_v, (mejor_val if mejor_v is not None else 0.0)
+
+
+def khuller(crear_estado, candidatos: list[int], costos: list[int], P: int):
+    """
+    Algoritmo de Khuller et al. (1999): el mejor entre A (voraz por razón) y B
+    (mejor nodo individual). Devuelve un dict con la selección y la traza.
+    """
+    S_a, val_a, gasto_a, traza = voraz_por_razon(crear_estado, candidatos, costos, P)
+    v_b, val_b = mejor_individual(crear_estado, candidatos, costos, P)
+    if v_b is not None and val_b > val_a + TOLERANCIA:
+        S, val, gasto, origen = [v_b], val_b, costos[v_b], "mejor_individual"
+    else:
+        S, val, gasto, origen = S_a, val_a, gasto_a, "voraz_por_razon"
+    return {"S": S, "valor": val, "gasto": gasto, "origen": origen,
+            "valor_voraz_razon": val_a, "S_voraz_razon": S_a,
+            "mejor_individual": v_b, "valor_mejor_individual": val_b,
+            "traza": traza}
+
+
+def fuerza_bruta_presupuesto(evaluar_f, candidatos: list[int], costos: list[int], P: int):
+    """
+    Óptimo exacto (verificador): revisa todos los subconjuntos factibles.
+    Costo O(2^N · N²) en el peor caso; solo para instancias pequeñas.
+    Devuelve (S_opt, valor_opt, revisados).
+    """
+    mejor_S, mejor_val, revisados = [], 0.0, 0
+    n = len(candidatos)
+    for tam in range(1, n + 1):
+        for S in combinations(candidatos, tam):
+            if sum(costos[v] for v in S) > P:
+                continue
+            revisados += 1
+            val = evaluar_f(S)
+            if val > mejor_val + TOLERANCIA:
+                mejor_S, mejor_val = list(S), val
+    return mejor_S, mejor_val, revisados
+
+
+def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True):
+    """
+    Solución completa con la Variante 1 en las T rondas: en cada ronda la
+    selección se hace con Khuller bajo el presupuesto de participación P (por
+    defecto, el del archivo) y luego el reparto voraz de la Parte 1, igual que
+    en la solución base (topes acumulados, elegibles = restante >= 1).
+    """
+    P = inst.presupuesto_costos if P is None else P
+    if P is None:
+        raise ValueError("La instancia no trae presupuesto de costos de participación.")
+    crear = lambda: modelo.CoberturaProbabilistica(inst.coef, inst.p)
+    evaluar = lambda S: modelo.utilidad_conjunta(S, inst.coef, inst.p)
+    restante = list(inst.tope)
+    rondas = []
+    for t in range(1, inst.T + 1):
+        elegibles = [i for i in range(inst.N) if restante[i] >= 1]
+        sel = khuller(crear, elegibles, inst.costo, P)
+        S = sel["S"]
+        ganancia = lambda idx, x, S=S: modelo.ganancia_marginal_nodo(inst.coef[S[idx]], x)
+        x, util_rep, _ = reparto.voraz_monticulo(ganancia, [restante[i] for i in S], inst.B)
+        antes = list(restante)
+        for idx, i in enumerate(S):
+            restante[i] -= x[idx]
+        r = {"ronda": t, "seleccion": [inst.ids[i] for i in S], "origen": sel["origen"],
+             "f_S": sel["valor"], "costo": sel["gasto"], "P": P,
+             "valor_voraz_razon": sel["valor_voraz_razon"],
+             "mejor_individual": None if sel["mejor_individual"] is None else inst.ids[sel["mejor_individual"]],
+             "valor_mejor_individual": sel["valor_mejor_individual"],
+             "traza": [{"paso": p["paso"], "candidato": inst.ids[p["candidato"]],
+                        "ganancia": p["ganancias_marginales"][p["candidato"]],
+                        "costo": p["costo"], "razon": p["razon"], "agregado": p["agregado"],
+                        "gasto_acumulado": p["gasto_acumulado"],
+                        "utilidad_acumulada": p["utilidad_acumulada"]} for p in sel["traza"]],
+             "reparto": {inst.ids[i]: xi for i, xi in zip(S, x)},
+             "utilidad_reparto": util_rep,
+             "verificacion": {
+                 "costo <= P": sel["gasto"] <= P,
+                 "sin repetidos y elegibles": len(set(S)) == len(S) and set(S) <= set(elegibles),
+                 "sum x <= B": sum(x) <= inst.B,
+                 "x_i <= restante": all(0 <= xi <= antes[i] for xi, i in zip(x, S))}}
+        if verificar and len(elegibles) <= 20:
+            S_opt, f_opt, rev = fuerza_bruta_presupuesto(evaluar, elegibles, inst.costo, P)
+            razon = sel["valor"] / f_opt if f_opt > 0 else 1.0
+            r["optimo"] = {"S_optimo": [inst.ids[i] for i in S_opt], "f_optimo": f_opt,
+                           "subconjuntos_factibles": rev, "razon": razon,
+                           "cota_khuller": COTA_KHULLER}
+            r["verificacion"]["razon >= ½(1-1/e)"] = razon >= COTA_KHULLER - 1e-9
+        rondas.append(r)
+    return {"variante": "1 - costos de participación (Khuller et al., 1999)",
+            "caso": inst.nombre, "P": P, "rondas": rondas,
+            "utilidad_conjunta_total": sum(r["f_S"] for r in rondas),
+            "utilidad_reparto_total": sum(r["utilidad_reparto"] for r in rondas),
+            "topes_respetados": all(v >= 0 for v in restante),
+            "todas_cumplen": all(all(r["verificacion"].values()) for r in rondas)
+                             and all(v >= 0 for v in restante)}
