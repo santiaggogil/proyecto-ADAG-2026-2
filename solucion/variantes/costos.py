@@ -172,3 +172,36 @@ def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True, num_rond
             "topes_respetados": all(v >= 0 for v in restante),
             "todas_cumplen": all(all(r["verificacion"].values()) for r in rondas)
                              and all(v >= 0 for v in restante)}
+
+def ejecutar_caso(caso, verificar: bool = True):
+    """
+    Ejecuta un CasoCostos (lector.py): f(S) = |∪_{i∈S} cubre_i| (Cobertura Máxima
+    con presupuesto W). Khuller + verificación contra el óptimo por fuerza bruta.
+    """
+    crear = lambda: modelo.CoberturaConjuntos(caso.conjuntos)
+    evaluar = lambda S: len(set().union(*(caso.conjuntos[i] for i in S))) if S else 0
+    ids = caso.ids
+    sel = khuller(crear, list(range(caso.N)), caso.costos, caso.W)
+    res = {"variante": "1 - costos de participación (Khuller et al., 1999)", "caso": caso.nombre,
+           "N": caso.N, "W": caso.W,
+           "seleccion": [ids[i] for i in sel["S"]], "f_S (elementos cubiertos)": sel["valor"],
+           "costo": sel["gasto"], "origen": sel["origen"],
+           "voraz_por_razon": {"S": [ids[i] for i in sel["S_voraz_razon"]], "f": sel["valor_voraz_razon"]},
+           "mejor_individual": {"nodo": None if sel["mejor_individual"] is None else ids[sel["mejor_individual"]],
+                                "f": sel["valor_mejor_individual"]},
+           "traza": [{"paso": p["paso"], "candidato": ids[p["candidato"]],
+                      "ganancias_marginales": {ids[i]: g for i, g in p["ganancias_marginales"].items()},
+                      "ganancia": p["ganancias_marginales"][p["candidato"]], "costo": p["costo"],
+                      "razon": p["razon"], "agregado": p["agregado"],
+                      "gasto_acumulado": p["gasto_acumulado"],
+                      "utilidad_acumulada": p["utilidad_acumulada"]} for p in sel["traza"]],
+           "verificacion": {"costo <= W": sel["gasto"] <= caso.W,
+                            "sin repetidos": len(set(sel["S"])) == len(sel["S"])}}
+    if verificar and caso.N <= 20:
+        S_opt, f_opt, rev = fuerza_bruta_presupuesto(evaluar, list(range(caso.N)), caso.costos, caso.W)
+        razon = sel["valor"] / f_opt if f_opt > 0 else 1.0
+        res["optimo"] = {"S_optimo": [ids[i] for i in S_opt], "f_optimo": f_opt,
+                         "subconjuntos_factibles": rev, "razon": razon, "cota_khuller": COTA_KHULLER}
+        res["verificacion"]["razon >= ½(1-1/e)"] = razon >= COTA_KHULLER - 1e-9
+    res["todas_cumplen"] = all(res["verificacion"].values())
+    return res
