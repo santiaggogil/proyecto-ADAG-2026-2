@@ -1,0 +1,165 @@
+{
+  "caso": "propio_v1_costos_16_nodos",
+  "parametros": {
+    "numero_nodos": 16,
+    "presupuesto_participacion_W": 17,
+    "variante": "costos_participacion"
+  },
+  "nodos": [
+    {
+      "id": "N01",
+      "costo_participacion": 1,
+      "cubre": [
+        "e7",
+        "e15",
+        "e27"
+      ]
+    },
+    {
+      "id": "N02",
+      "costo_participacion": 5,
+      "cubre": [
+        "e1",
+        "e6",
+        "e16",
+        "e29",
+        "e32"
+      ]
+    },
+    {
+      "id": "N03",
+      "costo_participacion": 1,
+      "cubre": [
+        "e1",
+        "e7",
+        "e29"
+      ]
+    },
+    {
+      "id": "N04",
+      "costo_participacion": 6,
+      "cubre": [
+        "e14",
+        "e17",
+        "e21",
+        "e26"
+      ]
+    },
+    {
+      "id": "N05",
+      "costo_participacion": 3,
+      "cubre": [
+        "e5",
+        "e22",
+        "e25"
+      ]
+    },
+    {
+      "id": "N06",
+      "costo_participacion": 1,
+      "cubre": [
+        "e2",
+        "e10",
+        "e19",
+        "e20",
+        "e30"
+      ]
+    },
+    {
+      "id": "N07",
+      "costo_participacion": 6,
+      "cubre": [
+        "e24",
+        "e28",
+        "e30"
+      ]
+    },
+    {
+      "id": "N08",
+      "costo_participacion": 1,
+      "cubre": [
+        "e8",
+        "e26",
+        "e28",
+        "e32"
+      ]
+    },
+    {
+      "id": "N09",
+      "costo_participacion": 5,
+      "cubre": [
+        "e2",
+        "e27",
+        "e31"
+      ]
+    },
+    {
+      "id": "N10",
+      "costo_participacion": 5,
+      "cubre": [
+        "e4",
+        "e9"
+      ]
+    },
+    {
+      "id": "N11",
+      "costo_participacion": 6,
+      "cubre": [
+        "e7",
+        "e10",
+        "e15",
+        "e28",
+        "e31"
+      ]
+    },
+    {
+      "id": "N12",
+      "costo_participacion": 1,
+      "cubre": [
+        "e17",
+        "e20",
+        "e26",
+        "e31"
+      ]
+    },
+    {
+      "id": "N13",
+      "costo_participacion": 5,
+      "cubre": [
+        "e13",
+        "e19",
+        "e26",
+        "e28",
+        "e31"
+      ]
+    },
+    {
+      "id": "N14",
+      "costo_participacion": 3,
+      "cubre": [
+        "e3"
+      ]
+    },
+    {
+      "id": "N15",
+      "costo_participacion": 2,
+      "cubre": [
+        "e13",
+        "e17",
+        "e24",
+        "e30",
+        "e32"
+      ]
+    },
+    {
+      "id": "N16",
+      "costo_participacion": 6,
+      "cubre": [
+        "e3",
+        "e28",
+        "e30",
+        "e32"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "caso": "propio_v2_fallas_12_nodos",
+  "parametros": {
+    "numero_nodos": 12,
+    "numero_rondas": 4,
+    "cupo_participantes_por_ronda_k": 3,
+    "presupuesto_ruido_B": 8,
+    "variante": "rondas_con_fallas"
+  },
+  "fallas": {
+    "modo": "aleatorias",
+    "q": 0.25,
+    "semilla": 2026
+  },
+  "nodos": [
+    {
+      "id": "N01",
+      "presupuesto_total_nodo": 1,
+      "utilidad": [
+        0,
+        11
+      ],
+      "cubre": [
+        "e4",
+        "e8",
+        "e17",
+        "e20",
+        "e21"
+      ]
+    },
+    {
+      "id": "N02",
+      "presupuesto_total_nodo": 4,
+      "utilidad": [
+        0,
+        27,
+        53,
+        72,
+        90
+      ],
+      "cubre": [
+        "e1",
+        "e8",
+        "e15",
+        "e19"
+      ]
+    },
+    {
+      "id": "N03",
+      "presupuesto_total_nodo": 1,
+      "utilidad": [
+        0,
+        4
+      ],
+      "cubre": [
+        "e1",
+        "e4",
+        "e15"
+      ]
+    },
+    {
+      "id": "N04",
+      "presupuesto_total_nodo": 4,
+      "utilidad": [
+        0,
+        22,
+        35,
+        46,
+        53
+      ],
+      "cubre": [
+        "e12",
+        "e13",
+        "e24"
+      ]
+    },
+    {
+      "id": "N05",
+      "presupuesto_total_nodo": 1,
+      "utilidad": [
+        0,
+        24
+      ],
+      "cubre": [
+        "e3",
+        "e10",
+        "e18"
+      ]
+    },
+    {
+      "id": "N06",
+      "presupuesto_total_nodo": 3,
+      "utilidad": [
+        0,
+        29,
+        44,
+        49
+      ],
+      "cubre": [
+        "e1",
+        "e10",
+        "e12",
+        "e15",
+        "e23"
+      ]
+    },
+    {
+      "id": "N07",
+      "presupuesto_total_nodo": 4,
+      "utilidad": [
+        0,
+        29,
+        48,
+        61,
+        64
+      ],
+      "cubre": [
+        "e4",
+        "e14",
+        "e16",
+        "e17",
+        "e20"
+      ]
+    },
+    {
+      "id": "N08",
+      "presupuesto_total_nodo": 4,
+      "utilidad": [
+        0,
+        30,
+        47,
+        60,
+        69
+      ],
+      "cubre": [
+        "e1",
+        "e16",
+        "e17",
+        "e19"
+      ]
+    },
+    {
+      "id": "N09",
+      "presupuesto_total_nodo": 2,
+      "utilidad": [
+        0,
+        25,
+        30
+      ],
+      "cubre": [
+        "e23"
+      ]
+    },
+    {
+      "id": "N10",
+      "presupuesto_total_nodo": 1,
+      "utilidad": [
+        0,
+        23
+      ],
+      "cubre": [
+        "e4",
+        "e5",
+        "e8",
+        "e14",
+        "e16"
+      ]
+    },
+    {
+      "id": "N11",
+      "presupuesto_total_nodo": 4,
+      "utilidad": [
+        0,
+        30,
+        53,
+        75,
+        91
+      ],
+      "cubre": [
+        "e9",
+        "e10",
+        "e13",
+        "e18",
+        "e22"
+      ]
+    },
+    {
+      "id": "N12",
+      "presupuesto_total_nodo": 4,
+      "utilidad": [
+        0,
+        29,
+        55,
+        69,
+        82
+      ],
+      "cubre": [
+        "e9",
+        "e10"
+      ]
+    }
+  ]
+}

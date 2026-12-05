@@ -1,0 +1,239 @@
+{
+  "caso": "propio_v3_grafo_8_nodos",
+  "aditivo": {
+    "parametros": {
+      "numero_nodos": 8,
+      "presupuesto_ruido_B": 5,
+      "gamma": 0.5,
+      "variante": "grafo_aditivo"
+    },
+    "h": [
+      0,
+      5,
+      10,
+      14
+    ],
+    "nodos": [
+      {
+        "id": "N01",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          24,
+          45,
+          48
+        ]
+      },
+      {
+        "id": "N02",
+        "presupuesto_total_nodo": 2,
+        "utilidad": [
+          0,
+          18,
+          21
+        ]
+      },
+      {
+        "id": "N03",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          15,
+          25,
+          35
+        ]
+      },
+      {
+        "id": "N04",
+        "presupuesto_total_nodo": 1,
+        "utilidad": [
+          0,
+          29
+        ]
+      },
+      {
+        "id": "N05",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          23,
+          46,
+          65
+        ]
+      },
+      {
+        "id": "N06",
+        "presupuesto_total_nodo": 2,
+        "utilidad": [
+          0,
+          28,
+          29
+        ]
+      },
+      {
+        "id": "N07",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          15,
+          27,
+          39
+        ]
+      },
+      {
+        "id": "N08",
+        "presupuesto_total_nodo": 2,
+        "utilidad": [
+          0,
+          13,
+          16
+        ]
+      }
+    ],
+    "grafo": [
+      {
+        "u": "N01",
+        "v": "N02"
+      },
+      {
+        "u": "N01",
+        "v": "N06"
+      },
+      {
+        "u": "N01",
+        "v": "N07"
+      },
+      {
+        "u": "N03",
+        "v": "N05"
+      },
+      {
+        "u": "N03",
+        "v": "N07"
+      },
+      {
+        "u": "N05",
+        "v": "N06"
+      },
+      {
+        "u": "N05",
+        "v": "N07"
+      }
+    ]
+  },
+  "competencia": {
+    "parametros": {
+      "numero_nodos": 8,
+      "presupuesto_ruido_B": 5,
+      "gamma": 0.5,
+      "variante": "grafo_competencia"
+    },
+    "nodos": [
+      {
+        "id": "N01",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          24,
+          45,
+          48
+        ]
+      },
+      {
+        "id": "N02",
+        "presupuesto_total_nodo": 2,
+        "utilidad": [
+          0,
+          18,
+          21
+        ]
+      },
+      {
+        "id": "N03",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          15,
+          25,
+          35
+        ]
+      },
+      {
+        "id": "N04",
+        "presupuesto_total_nodo": 1,
+        "utilidad": [
+          0,
+          29
+        ]
+      },
+      {
+        "id": "N05",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          23,
+          46,
+          65
+        ]
+      },
+      {
+        "id": "N06",
+        "presupuesto_total_nodo": 2,
+        "utilidad": [
+          0,
+          28,
+          29
+        ]
+      },
+      {
+        "id": "N07",
+        "presupuesto_total_nodo": 3,
+        "utilidad": [
+          0,
+          15,
+          27,
+          39
+        ]
+      },
+      {
+        "id": "N08",
+        "presupuesto_total_nodo": 2,
+        "utilidad": [
+          0,
+          13,
+          16
+        ]
+      }
+    ],
+    "grafo": [
+      {
+        "u": "N01",
+        "v": "N02"
+      },
+      {
+        "u": "N01",
+        "v": "N06"
+      },
+      {
+        "u": "N01",
+        "v": "N07"
+      },
+      {
+        "u": "N03",
+        "v": "N05"
+      },
+      {
+        "u": "N03",
+        "v": "N07"
+      },
+      {
+        "u": "N05",
+        "v": "N06"
+      },
+      {
+        "u": "N05",
+        "v": "N07"
+      }
+    ]
+  }
+}
