@@ -115,12 +115,14 @@ def fuerza_bruta_presupuesto(evaluar_f, candidatos: list[int], costos: list[int]
     return mejor_S, mejor_val, revisados
 
 
-def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True):
+def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True, num_rondas: int = 1):
     """
-    Solución completa con la Variante 1 en las T rondas: en cada ronda la
-    selección se hace con Khuller bajo el presupuesto de participación P (por
-    defecto, el del archivo) y luego el reparto voraz de la Parte 1, igual que
-    en la solución base (topes acumulados, elegibles = restante >= 1).
+    Solución con la Variante 1. Por defecto se resuelve UNA ronda, como en las
+    Partes 1 y 2 del enunciado: la selección se hace con Khuller bajo el
+    presupuesto de participación P (por defecto, el del archivo) y luego el
+    reparto voraz de la Parte 1. Con num_rondas > 1 se repite el proceso con
+    presupuesto acumulado por nodo (elegibles = restante >= 1), como en la
+    Variante 2 sin fallas.
     """
     P = inst.presupuesto_costos if P is None else P
     if P is None:
@@ -129,7 +131,7 @@ def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True):
     evaluar = lambda S: modelo.utilidad_conjunta(S, inst.coef, inst.p)
     restante = list(inst.tope)
     rondas = []
-    for t in range(1, inst.T + 1):
+    for t in range(1, num_rondas + 1):
         elegibles = [i for i in range(inst.N) if restante[i] >= 1]
         sel = khuller(crear, elegibles, inst.costo, P)
         S = sel["S"]
