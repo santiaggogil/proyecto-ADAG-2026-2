@@ -135,26 +135,13 @@ def comparar_politicas(inst, q: float, semillas):
                           "topes_respetados": r["topes_respetados"]})
     return filas
 
-def ejecutar_caso(caso):
-    """
-    Ejecuta un CasoFallas (lector.py): f = |unión de 'cubre'|, utilidades en tabla.
-    Simula las tres políticas con las dos lecturas de la utilidad y verifica las
-    restricciones de cada ronda.
-    """
-    from .lector import ganancia_tabla          # import local: lector es independiente de fallas
-    if caso.fallas is not None:
-        fallo = fallas_fijadas(caso.N, caso.fallas)
-        origen = "fijadas en el archivo"
-    else:
-        fallo = muestrear_fallas(caso.N, caso.T, caso.q, caso.semilla)
-        origen = f"aleatorias (q = {caso.q}, semilla = {caso.semilla})"
-    crear = lambda: modelo.CoberturaConjuntos(caso.conjuntos)
-    gan = lambda i, x: ganancia_tabla(caso.tablas[i], x)
-    ids = caso.ids
+def _ejecutar(nombre, ids, T, k, B, topes, crear, gan, fallo, origen, hipotesis_ok):
+    """Simula las tres políticas con las dos lecturas y arma el resultado con traza y verificación."""
+    N = len(ids)
     resultados = {}
     for lectura in LECTURAS:
         for pol in POLITICAS:
-            r = simular_general(caso.N, crear, gan, caso.topes, caso.k, caso.B, caso.T, fallo, pol, lectura)
+            r = simular_general(N, crear, gan, topes, k, B, T, fallo, pol, lectura)
             rondas = []
             for ronda in r["rondas"]:
                 S, x = ronda["S"], ronda["x"]
@@ -171,9 +158,9 @@ def ejecutar_caso(caso):
                     "reparto": dict(zip([ids[i] for i in S], x)),
                     "utilidad_reparto": ronda["utilidad_reparto"],
                     "verificacion": {
-                        "|S| <= k": len(S) <= caso.k,
+                        "|S| <= k": len(S) <= k,
                         "S sin fallidos": set(S).isdisjoint(ronda["fallaron"]),
-                        "sum x <= B": sum(x) <= caso.B,
+                        "sum x <= B": sum(x) <= B,
                         "x <= tope de la politica": all(a <= b for a, b in zip(x, ronda["topes_politica"]))}})
             resultados[f"{pol}|{lectura}"] = {
                 "politica": pol, "lectura": lectura, "rondas": rondas,
@@ -182,10 +169,41 @@ def ejecutar_caso(caso):
                 "presupuesto_usado_total": r["presupuesto_usado_total"],
                 "presupuesto_sin_usar": r["presupuesto_sin_usar"],
                 "recibido_por_nodo": dict(zip(ids, r["recibido_por_nodo"])),
-                "topes_totales_respetados": all(rec <= c for rec, c in zip(r["recibido_por_nodo"], caso.topes))}
+                "topes_totales_respetados": all(rec <= c for rec, c in zip(r["recibido_por_nodo"], topes))}
     todas = all(all(all(rd["verificacion"].values()) for rd in v["rondas"]) and v["topes_totales_respetados"]
                 for v in resultados.values())
-    return {"variante": "2 - T rondas con fallas", "caso": caso.nombre, "fallas": origen,
-            "T": caso.T, "k": caso.k, "B": caso.B,
-            "tablas_crecientes_y_concavas": caso.tablas_crecientes_y_concavas,
+    return {"variante": "2 - T rondas con fallas", "caso": nombre, "N": N, "fallas": origen,
+            "T": T, "k": k, "B": B, "tablas_crecientes_y_concavas": hipotesis_ok,
             "lectura_adoptada": "por_ronda", "resultados": resultados, "todas_cumplen": todas}
+
+
+def ejecutar_caso(caso):
+    """
+    Ejecuta un CasoFallas (lector.py): f = |unión de 'cubre'|, utilidades en tabla.
+    Simula las tres políticas con las dos lecturas de la utilidad y verifica las
+    restricciones de cada ronda.
+    """
+    from .lector import ganancia_tabla          # import local: lector es independiente de fallas
+    if caso.fallas is not None:
+        fallo = fallas_fijadas(caso.N, caso.fallas)
+        origen = "fijadas en el archivo"
+    else:
+        fallo = muestrear_fallas(caso.N, caso.T, caso.q, caso.semilla)
+        origen = f"aleatorias (q = {caso.q}, semilla = {caso.semilla})"
+    return _ejecutar(caso.nombre, caso.ids, caso.T, caso.k, caso.B, caso.topes,
+                     lambda: modelo.CoberturaConjuntos(caso.conjuntos),
+                     lambda i, x: ganancia_tabla(caso.tablas[i], x),
+                     fallo, origen, caso.tablas_crecientes_y_concavas)
+
+
+def ejecutar_instancia(inst, q: float, semilla: int = 2026):
+    """
+    Variante 2 sobre un archivo con el formato de la base (por ejemplo, el caso de
+    15 nodos): u_i(x) = a_i·ln(1+x), f = cobertura probabilística, T y topes del
+    archivo, y fallas aleatorias con probabilidad q (el archivo no trae q).
+    """
+    fallo = muestrear_fallas(inst.N, inst.T, q, semilla)
+    return _ejecutar(f"{inst.nombre}_v2", inst.ids, inst.T, inst.k, inst.B, inst.tope,
+                     lambda: modelo.CoberturaProbabilistica(inst.coef, inst.p),
+                     lambda i, x: modelo.ganancia_marginal_nodo(inst.coef[i], x),
+                     fallo, f"aleatorias (q = {q}, semilla = {semilla})", True)

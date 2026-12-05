@@ -46,6 +46,8 @@ from .. import modelo, reparto, seleccion
 
 TOL = 1e-12
 
+
+# ---------------------------------------------------------------------------
 # Grafo
 def vecinos_desde_p(p: list[list[float]]) -> list[list[int]]:
     """N(i) = {j != i : p_ij > 0}. O(N²) sobre la matriz (O(N + |E|) con listas)."""
@@ -58,6 +60,8 @@ def inducido(vecinos: list[list[int]], S: list[int]) -> list[list[int]]:
     pos = {v: idx for idx, v in enumerate(S)}
     return [[pos[j] for j in vecinos[v] if j in pos] for v in S]
 
+
+# ---------------------------------------------------------------------------
 # Utilidad de un nodo: logarítmica (a_i) o en tabla
 def _u(c, x: int) -> float:
     """u_i(x): c es a_i (u = a_i·ln(1+x)) o la tabla [u_i(0), ..., u_i(c_i)]."""
@@ -68,6 +72,8 @@ def _du(c, x: int) -> float:
     """Ganancia marginal u_i(x+1) - u_i(x)."""
     return float(c[x + 1] - c[x]) if isinstance(c, (list, tuple)) else modelo.ganancia_marginal_nodo(c, x)
 
+
+# ---------------------------------------------------------------------------
 # Caso aditivo
 def h(x: int, tabla=None) -> float:
     return float(tabla[x]) if tabla is not None else math.log1p(x)
@@ -92,6 +98,7 @@ def reparto_aditivo(coef, grados, gamma, topes, B, h_tabla=None):
     return reparto.voraz_monticulo(g, topes, B)
 
 
+# ---------------------------------------------------------------------------
 # Caso competitivo
 def utilidad_competitiva(x, coef, vecinos, gamma, B) -> float:
     """U(x) = Σ_i u_i(x_i)·(1 - γ·Σ_{j∈N(i)} x_j / B). Costo O(N + |E|)."""
@@ -154,6 +161,7 @@ def voraz_competitivo(coef, vecinos, gamma, topes, B):
                       "nodo": mejor_i, "ganancia_neta": mejor_g})
     return x, s, traza
 
+
 def busqueda_local(x, s, coef, vecinos, gamma, topes, B, max_pasadas: int = 100):
     """Paso 2: trasladar una unidad i -> j mientras U aumente. O(I·N²·d_max)."""
     x, s = list(x), list(s)
@@ -178,6 +186,7 @@ def busqueda_local(x, s, coef, vecinos, gamma, topes, B, max_pasadas: int = 100)
         if not mejoro:
             break
     return x, movimientos, pasadas
+
 
 def mejor_individual(coef, topes, B):
     """
@@ -241,6 +250,8 @@ def fuerza_bruta_reparto(utilidad, topes, B):
     rec(0, B)
     return mejor["x"], mejor["u"], mejor["revisadas"]
 
+
+# ---------------------------------------------------------------------------
 def ejecutar(inst, gamma: float = 0.5, verificar: bool = True):
     """
     Una ronda con la Variante 3 en el caso dado: selección voraz de la base y
@@ -332,3 +343,26 @@ def ejecutar_caso(caso, verificar: bool = True):
             "aristas": caso.num_aristas, "B": caso.B, "gamma": caso.gamma, **res,
             "todas_cumplen": all(res["restricciones"].values())
                              and res.get("voraz_igual_dp", True)}
+
+
+def casos_desde_instancia(inst, gamma: float = 0.5):
+    """
+    Variante 3 sobre un archivo con el formato de la base (por ejemplo, el caso de
+    15 nodos): primero la selección voraz de la base elige los k participantes;
+    luego se construyen los dos casos de grafo con u_i(x) = a_i·ln(1+x) en tabla
+    y h(x) = ln(1+x). Los nodos no seleccionados quedan con tope 0 (no reciben
+    presupuesto) pero siguen en el grafo: en el caso aditivo también se benefician
+    de sus vecinos, por eso los grados son los de todo G.
+    """
+    from .lector import CasoGrafo, es_concava, es_creciente
+    estado = modelo.CoberturaProbabilistica(inst.coef, inst.p)
+    S, _ = seleccion.voraz(estado, list(range(inst.N)), inst.k)
+    topes = [inst.tope[i] if i in S else 0 for i in range(inst.N)]
+    tablas = [[modelo.utilidad_nodo(inst.coef[i], x) for x in range(topes[i] + 1)] for i in range(inst.N)]
+    h_tab = [math.log1p(x) for x in range(max(topes) + 1)]
+    vec = vecinos_desde_p(inst.p)
+    comun = dict(ids=inst.ids, B=inst.B, gamma=gamma, topes=topes, tablas=tablas, vecinos=vec,
+                 tablas_crecientes_y_concavas=all(es_creciente(t) and es_concava(t) for t in tablas))
+    return [CasoGrafo(nombre=f"{inst.nombre}_v3_aditivo", tipo="aditivo", h=h_tab,
+                      h_creciente_y_concava=True, **comun),
+            CasoGrafo(nombre=f"{inst.nombre}_v3_competencia", tipo="competencia", **comun)]
