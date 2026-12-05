@@ -6,4 +6,5 @@ base (modelo.py, reparto.py, seleccion.py) sin modificarlos:
   costos.py  — Variante 1: nodos con costos de participación distintos (Khuller et al., 1999).
   fallas.py  — Variante 2: T rondas con fallas independientes y políticas de gasto.
   grafo.py   — Variante 3: nodos relacionados por un grafo (caso aditivo y competitivo).
+  lector.py  — lectura y validación de los casos de variantes (casos/variantes/*.json).
 """
