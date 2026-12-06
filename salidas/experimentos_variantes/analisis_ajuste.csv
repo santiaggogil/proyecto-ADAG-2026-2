@@ -1,0 +1,6 @@
+experimento,teoria,tamanos,c,R2,pendiente_loglog
+"V1 Khuller, variando N","O(N²·τ), τ = O(N)",6,0.00011640791752489653,0.9999266645779852,2.8107012191621306
+"V1 enumeración parcial, variando N","O(N⁵·τ), τ = O(N)",8,0.00019508107523563155,0.9952657343559446,5.868749609784284
+"V2 rondas con fallas, variando T",O(T·(N k τ + N + B log N)),6,0.00010702325528839633,0.9984097691693515,0.9672400690857016
+"V3 aditivo, variando N",O(N + |E| + B log N),6,0.00024084800706186565,0.9973577718911395,1.1803233210403732
+"V3 competencia (heurística), variando N",O(B(N+|E|) + I·N²·d_max),6,0.0005836467822102634,0.9997708430929764,1.8325767422206223

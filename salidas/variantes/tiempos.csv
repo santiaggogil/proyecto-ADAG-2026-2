@@ -1,0 +1,13 @@
+caso,variante,N,tiempo_mediana_ms,repeticiones,todas_cumplen
+propio_v1_costos_16_nodos,"1 - costos de participación (Khuller et al., 1999)",16,0.1347,5,True
+propio_v2_fallas_12_nodos,2 - T rondas con fallas,12,1.1116,5,True
+propio_v3_grafo_8_nodos_aditivo,3 - grafo (aditivo),8,0.0331,5,True
+propio_v3_grafo_8_nodos_competencia,3 - grafo (competencia),8,0.4678,5,True
+variante_1,"1 - costos de participación (Khuller et al., 1999)",10,0.0671,5,True
+variante_2,2 - T rondas con fallas,10,0.7078,5,True
+variante_3_aditivo,3 - grafo (aditivo),10,0.0422,5,True
+variante_3_competencia,3 - grafo (competencia),10,0.1515,5,True
+entrada_G2_red_15_nodos_v1,"1 - costos de participación (Khuller et al., 1999)",15,0.4227,5,True
+entrada_G2_red_15_nodos_v2,2 - T rondas con fallas,15,3.8862,5,True
+entrada_G2_red_15_nodos_v3_aditivo,3 - grafo (aditivo),15,0.1470,5,True
+entrada_G2_red_15_nodos_v3_competencia,3 - grafo (competencia),15,0.9681,5,True

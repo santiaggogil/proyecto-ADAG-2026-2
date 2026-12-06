@@ -1,0 +1,102 @@
+{
+  "variante": "3 - grafo (competencia)",
+  "caso": "variante_3_competencia",
+  "N": 10,
+  "aristas": 14,
+  "B": 2,
+  "gamma": 1.0,
+  "reparto_voraz": {
+    "N01": 0,
+    "N02": 0,
+    "N03": 0,
+    "N04": 0,
+    "N05": 0,
+    "N06": 0,
+    "N07": 0,
+    "N08": 0,
+    "N09": 0,
+    "N10": 2
+  },
+  "U_voraz": 16.0,
+  "mejor_individual": "N09",
+  "U_mejor_individual": 18.0,
+  "inicio_busqueda_local": "mejor_individual",
+  "reparto_heuristica": {
+    "N01": 0,
+    "N02": 0,
+    "N03": 0,
+    "N04": 0,
+    "N05": 0,
+    "N06": 0,
+    "N07": 0,
+    "N08": 0,
+    "N09": 2,
+    "N10": 0
+  },
+  "U_heuristica": 18.0,
+  "traslados": [],
+  "traza_voraz": [
+    {
+      "unidad": 1,
+      "nodo": "N10",
+      "ganancia_neta": 12.0,
+      "ganancias_netas": {
+        "N01": 3.0,
+        "N02": 3.0,
+        "N03": 3.0,
+        "N04": 3.0,
+        "N05": 3.0,
+        "N06": 3.0,
+        "N07": 3.0,
+        "N08": 3.0,
+        "N09": 11.0,
+        "N10": 12.0
+      }
+    },
+    {
+      "unidad": 2,
+      "nodo": "N10",
+      "ganancia_neta": 4.0,
+      "ganancias_netas": {
+        "N01": 3.0,
+        "N02": 3.0,
+        "N03": 3.0,
+        "N04": 3.0,
+        "N05": 3.0,
+        "N06": 3.0,
+        "N07": 3.0,
+        "N08": 3.0,
+        "N09": -0.5,
+        "N10": 4.0
+      }
+    }
+  ],
+  "optimo": {
+    "reparto": {
+      "N01": 0,
+      "N02": 0,
+      "N03": 0,
+      "N04": 0,
+      "N05": 0,
+      "N06": 0,
+      "N07": 0,
+      "N08": 0,
+      "N09": 2,
+      "N10": 0
+    },
+    "U": 18.0,
+    "asignaciones_revisadas": 66,
+    "razon_heuristica": 1.0,
+    "razon_voraz": 0.8888888888888888
+  },
+  "restricciones": {
+    "sum x <= B": true,
+    "x <= tope": true
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 0.15150000399444252,
+    "minimo": 0.14709999959450215,
+    "repeticiones": 5
+  }
+}

@@ -1,0 +1,1287 @@
+{
+  "variante": "2 - T rondas con fallas",
+  "caso": "variante_2",
+  "N": 10,
+  "fallas": "fijadas en el archivo",
+  "T": 3,
+  "k": 4,
+  "B": 15,
+  "tablas_crecientes_y_concavas": true,
+  "lectura_adoptada": "por_ronda",
+  "resultados": {
+    "concentrada|por_ronda": {
+      "politica": "concentrada",
+      "lectura": "por_ronda",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N09",
+            "N10"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "seleccion": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "f_S (elementos cubiertos)": 30.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N01",
+              "ganancia": 9.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N02",
+              "ganancia": 8.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N03",
+              "ganancia": 7.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N04",
+              "ganancia": 6.0
+            }
+          ],
+          "topes_politica": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "reparto": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "utilidad_reparto": 30.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N10"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "seleccion": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "f_S (elementos cubiertos)": 14.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N07",
+              "ganancia": 3.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N08",
+              "ganancia": 2.0
+            }
+          ],
+          "topes_politica": {
+            "N05": 3,
+            "N06": 3,
+            "N07": 3,
+            "N08": 3
+          },
+          "reparto": {
+            "N05": 3,
+            "N06": 3,
+            "N07": 3,
+            "N08": 3
+          },
+          "utilidad_reparto": 232.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "disponibles": [
+            "N09",
+            "N10"
+          ],
+          "seleccion": [
+            "N10",
+            "N09"
+          ],
+          "f_S (elementos cubiertos)": 7.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N10",
+              "ganancia": 6.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N09",
+              "ganancia": 1.0
+            }
+          ],
+          "topes_politica": {
+            "N10": 3,
+            "N09": 3
+          },
+          "reparto": {
+            "N10": 3,
+            "N09": 3
+          },
+          "utilidad_reparto": 127.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 389.0,
+      "utilidad_conjunta_total": 51.0,
+      "presupuesto_usado_total": 22,
+      "presupuesto_sin_usar": 0,
+      "recibido_por_nodo": {
+        "N01": 1,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 3,
+        "N06": 3,
+        "N07": 3,
+        "N08": 3,
+        "N09": 3,
+        "N10": 3
+      },
+      "topes_totales_respetados": true
+    },
+    "uniforme|por_ronda": {
+      "politica": "uniforme",
+      "lectura": "por_ronda",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N09",
+            "N10"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "seleccion": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "f_S (elementos cubiertos)": 30.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N01",
+              "ganancia": 9.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N02",
+              "ganancia": 8.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N03",
+              "ganancia": 7.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N04",
+              "ganancia": 6.0
+            }
+          ],
+          "topes_politica": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "reparto": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "utilidad_reparto": 30.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N10"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "seleccion": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "f_S (elementos cubiertos)": 14.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N07",
+              "ganancia": 3.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N08",
+              "ganancia": 2.0
+            }
+          ],
+          "topes_politica": {
+            "N05": 1,
+            "N06": 1,
+            "N07": 1,
+            "N08": 1
+          },
+          "reparto": {
+            "N05": 1,
+            "N06": 1,
+            "N07": 1,
+            "N08": 1
+          },
+          "utilidad_reparto": 102.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10"
+          ],
+          "seleccion": [
+            "N10",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "f_S (elementos cubiertos)": 18.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N10",
+              "ganancia": 6.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N07",
+              "ganancia": 3.0
+            }
+          ],
+          "topes_politica": {
+            "N10": 1,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "reparto": {
+            "N10": 1,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "utilidad_reparto": 128.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 260.0,
+      "utilidad_conjunta_total": 62.0,
+      "presupuesto_usado_total": 12,
+      "presupuesto_sin_usar": 10,
+      "recibido_por_nodo": {
+        "N01": 1,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 2,
+        "N06": 2,
+        "N07": 2,
+        "N08": 1,
+        "N09": 0,
+        "N10": 1
+      },
+      "topes_totales_respetados": true
+    },
+    "adaptativa|por_ronda": {
+      "politica": "adaptativa",
+      "lectura": "por_ronda",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N09",
+            "N10"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "seleccion": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "f_S (elementos cubiertos)": 30.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N01",
+              "ganancia": 9.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N02",
+              "ganancia": 8.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N03",
+              "ganancia": 7.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N04",
+              "ganancia": 6.0
+            }
+          ],
+          "topes_politica": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "reparto": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "utilidad_reparto": 30.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N10"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "seleccion": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "f_S (elementos cubiertos)": 14.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N07",
+              "ganancia": 3.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N08",
+              "ganancia": 2.0
+            }
+          ],
+          "topes_politica": {
+            "N05": 2,
+            "N06": 2,
+            "N07": 2,
+            "N08": 2
+          },
+          "reparto": {
+            "N05": 2,
+            "N06": 2,
+            "N07": 2,
+            "N08": 2
+          },
+          "utilidad_reparto": 178.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10"
+          ],
+          "seleccion": [
+            "N10",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "f_S (elementos cubiertos)": 18.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N10",
+              "ganancia": 6.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N07",
+              "ganancia": 3.0
+            }
+          ],
+          "topes_politica": {
+            "N10": 3,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "reparto": {
+            "N10": 3,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "utilidad_reparto": 196.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 404.0,
+      "utilidad_conjunta_total": 62.0,
+      "presupuesto_usado_total": 18,
+      "presupuesto_sin_usar": 4,
+      "recibido_por_nodo": {
+        "N01": 1,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 3,
+        "N06": 3,
+        "N07": 3,
+        "N08": 2,
+        "N09": 0,
+        "N10": 3
+      },
+      "topes_totales_respetados": true
+    },
+    "concentrada|acumulada": {
+      "politica": "concentrada",
+      "lectura": "acumulada",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N09",
+            "N10"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "seleccion": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "f_S (elementos cubiertos)": 30.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N01",
+              "ganancia": 9.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N02",
+              "ganancia": 8.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N03",
+              "ganancia": 7.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N04",
+              "ganancia": 6.0
+            }
+          ],
+          "topes_politica": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "reparto": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "utilidad_reparto": 30.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N10"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "seleccion": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "f_S (elementos cubiertos)": 14.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N07",
+              "ganancia": 3.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N08",
+              "ganancia": 2.0
+            }
+          ],
+          "topes_politica": {
+            "N05": 3,
+            "N06": 3,
+            "N07": 3,
+            "N08": 3
+          },
+          "reparto": {
+            "N05": 3,
+            "N06": 3,
+            "N07": 3,
+            "N08": 3
+          },
+          "utilidad_reparto": 232.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "disponibles": [
+            "N09",
+            "N10"
+          ],
+          "seleccion": [
+            "N10",
+            "N09"
+          ],
+          "f_S (elementos cubiertos)": 7.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N10",
+              "ganancia": 6.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N09",
+              "ganancia": 1.0
+            }
+          ],
+          "topes_politica": {
+            "N10": 3,
+            "N09": 3
+          },
+          "reparto": {
+            "N10": 3,
+            "N09": 3
+          },
+          "utilidad_reparto": 127.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 389.0,
+      "utilidad_conjunta_total": 51.0,
+      "presupuesto_usado_total": 22,
+      "presupuesto_sin_usar": 0,
+      "recibido_por_nodo": {
+        "N01": 1,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 3,
+        "N06": 3,
+        "N07": 3,
+        "N08": 3,
+        "N09": 3,
+        "N10": 3
+      },
+      "topes_totales_respetados": true
+    },
+    "uniforme|acumulada": {
+      "politica": "uniforme",
+      "lectura": "acumulada",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N09",
+            "N10"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "seleccion": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "f_S (elementos cubiertos)": 30.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N01",
+              "ganancia": 9.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N02",
+              "ganancia": 8.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N03",
+              "ganancia": 7.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N04",
+              "ganancia": 6.0
+            }
+          ],
+          "topes_politica": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "reparto": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "utilidad_reparto": 30.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N10"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "seleccion": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "f_S (elementos cubiertos)": 14.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N07",
+              "ganancia": 3.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N08",
+              "ganancia": 2.0
+            }
+          ],
+          "topes_politica": {
+            "N05": 1,
+            "N06": 1,
+            "N07": 1,
+            "N08": 1
+          },
+          "reparto": {
+            "N05": 1,
+            "N06": 1,
+            "N07": 1,
+            "N08": 1
+          },
+          "utilidad_reparto": 102.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10"
+          ],
+          "seleccion": [
+            "N10",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "f_S (elementos cubiertos)": 18.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N10",
+              "ganancia": 6.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N07",
+              "ganancia": 3.0
+            }
+          ],
+          "topes_politica": {
+            "N10": 1,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "reparto": {
+            "N10": 1,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "utilidad_reparto": 109.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 241.0,
+      "utilidad_conjunta_total": 62.0,
+      "presupuesto_usado_total": 12,
+      "presupuesto_sin_usar": 10,
+      "recibido_por_nodo": {
+        "N01": 1,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 2,
+        "N06": 2,
+        "N07": 2,
+        "N08": 1,
+        "N09": 0,
+        "N10": 1
+      },
+      "topes_totales_respetados": true
+    },
+    "adaptativa|acumulada": {
+      "politica": "adaptativa",
+      "lectura": "acumulada",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N09",
+            "N10"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "seleccion": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "f_S (elementos cubiertos)": 30.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N01",
+              "ganancia": 9.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N02",
+              "ganancia": 8.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N03",
+              "ganancia": 7.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N04",
+              "ganancia": 6.0
+            }
+          ],
+          "topes_politica": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "reparto": {
+            "N01": 1,
+            "N02": 1,
+            "N03": 1,
+            "N04": 1
+          },
+          "utilidad_reparto": 30.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N10"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09"
+          ],
+          "seleccion": [
+            "N05",
+            "N06",
+            "N07",
+            "N08"
+          ],
+          "f_S (elementos cubiertos)": 14.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N07",
+              "ganancia": 3.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N08",
+              "ganancia": 2.0
+            }
+          ],
+          "topes_politica": {
+            "N05": 2,
+            "N06": 2,
+            "N07": 2,
+            "N08": 2
+          },
+          "reparto": {
+            "N05": 2,
+            "N06": 2,
+            "N07": 2,
+            "N08": 2
+          },
+          "utilidad_reparto": 178.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N01",
+            "N02",
+            "N03",
+            "N04"
+          ],
+          "disponibles": [
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10"
+          ],
+          "seleccion": [
+            "N10",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "f_S (elementos cubiertos)": 18.0,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N10",
+              "ganancia": 6.0
+            },
+            {
+              "paso": 2,
+              "elegido": "N05",
+              "ganancia": 5.0
+            },
+            {
+              "paso": 3,
+              "elegido": "N06",
+              "ganancia": 4.0
+            },
+            {
+              "paso": 4,
+              "elegido": "N07",
+              "ganancia": 3.0
+            }
+          ],
+          "topes_politica": {
+            "N10": 3,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "reparto": {
+            "N10": 3,
+            "N05": 1,
+            "N06": 1,
+            "N07": 1
+          },
+          "utilidad_reparto": 160.0,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 368.0,
+      "utilidad_conjunta_total": 62.0,
+      "presupuesto_usado_total": 18,
+      "presupuesto_sin_usar": 4,
+      "recibido_por_nodo": {
+        "N01": 1,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 3,
+        "N06": 3,
+        "N07": 3,
+        "N08": 2,
+        "N09": 0,
+        "N10": 3
+      },
+      "topes_totales_respetados": true
+    }
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 0.7077999980538152,
+    "minimo": 0.5487000016728416,
+    "repeticiones": 5
+  }
+}

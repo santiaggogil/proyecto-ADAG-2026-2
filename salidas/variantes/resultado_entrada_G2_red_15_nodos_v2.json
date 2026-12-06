@@ -1,0 +1,1591 @@
+{
+  "variante": "2 - T rondas con fallas",
+  "caso": "entrada_G2_red_15_nodos_v2",
+  "N": 15,
+  "fallas": "aleatorias (q = 0.2, semilla = 2026)",
+  "T": 3,
+  "k": 5,
+  "B": 30,
+  "tablas_crecientes_y_concavas": true,
+  "lectura_adoptada": "por_ronda",
+  "resultados": {
+    "concentrada|por_ronda": {
+      "politica": "concentrada",
+      "lectura": "por_ronda",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N01",
+            "N05"
+          ],
+          "disponibles": [
+            "N02",
+            "N03",
+            "N04",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N15",
+            "N13"
+          ],
+          "f_S (elementos cubiertos)": 145.57951999999997,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N15",
+              "ganancia": 5.5306125
+            },
+            {
+              "paso": 5,
+              "elegido": "N13",
+              "ganancia": 2.34792
+            }
+          ],
+          "topes_politica": {
+            "N11": 18,
+            "N14": 18,
+            "N09": 18,
+            "N15": 18,
+            "N13": 18
+          },
+          "reparto": {
+            "N11": 5,
+            "N14": 7,
+            "N09": 7,
+            "N15": 6,
+            "N13": 5
+          },
+          "utilidad_reparto": 88.5639528103483,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N02",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 13,
+            "N14": 11,
+            "N09": 11,
+            "N13": 13,
+            "N12": 18
+          },
+          "reparto": {
+            "N11": 5,
+            "N14": 6,
+            "N09": 6,
+            "N13": 5,
+            "N12": 8
+          },
+          "utilidad_reparto": 93.33442855439972,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N08",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 8,
+            "N14": 5,
+            "N09": 5,
+            "N13": 8,
+            "N12": 10
+          },
+          "reparto": {
+            "N11": 5,
+            "N14": 5,
+            "N09": 5,
+            "N13": 6,
+            "N12": 9
+          },
+          "utilidad_reparto": 92.77411968518315,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 274.67250104993116,
+      "utilidad_conjunta_total": 434.7720909375,
+      "presupuesto_usado_total": 90,
+      "presupuesto_sin_usar": 180,
+      "recibido_por_nodo": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 18,
+        "N10": 0,
+        "N11": 15,
+        "N12": 17,
+        "N13": 16,
+        "N14": 18,
+        "N15": 6
+      },
+      "topes_totales_respetados": true
+    },
+    "uniforme|por_ronda": {
+      "politica": "uniforme",
+      "lectura": "por_ronda",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N01",
+            "N05"
+          ],
+          "disponibles": [
+            "N02",
+            "N03",
+            "N04",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N15",
+            "N13"
+          ],
+          "f_S (elementos cubiertos)": 145.57951999999997,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N15",
+              "ganancia": 5.5306125
+            },
+            {
+              "paso": 5,
+              "elegido": "N13",
+              "ganancia": 2.34792
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "utilidad_reparto": 88.34432076711126,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N02",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "utilidad_reparto": 92.81991410993845,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N08",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "utilidad_reparto": 92.81991410993845,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 273.98414898698815,
+      "utilidad_conjunta_total": 434.7720909375,
+      "presupuesto_usado_total": 90,
+      "presupuesto_sin_usar": 180,
+      "recibido_por_nodo": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 18,
+        "N10": 0,
+        "N11": 18,
+        "N12": 12,
+        "N13": 18,
+        "N14": 18,
+        "N15": 6
+      },
+      "topes_totales_respetados": true
+    },
+    "adaptativa|por_ronda": {
+      "politica": "adaptativa",
+      "lectura": "por_ronda",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N01",
+            "N05"
+          ],
+          "disponibles": [
+            "N02",
+            "N03",
+            "N04",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N15",
+            "N13"
+          ],
+          "f_S (elementos cubiertos)": 145.57951999999997,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N15",
+              "ganancia": 5.5306125
+            },
+            {
+              "paso": 5,
+              "elegido": "N13",
+              "ganancia": 2.34792
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "utilidad_reparto": 88.34432076711126,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N02",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 9
+          },
+          "reparto": {
+            "N11": 5,
+            "N14": 6,
+            "N09": 6,
+            "N13": 5,
+            "N12": 8
+          },
+          "utilidad_reparto": 93.33442855439972,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N08",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 7,
+            "N14": 6,
+            "N09": 6,
+            "N13": 7,
+            "N12": 10
+          },
+          "reparto": {
+            "N11": 5,
+            "N14": 6,
+            "N09": 6,
+            "N13": 5,
+            "N12": 8
+          },
+          "utilidad_reparto": 93.33442855439972,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 275.0131778759107,
+      "utilidad_conjunta_total": 434.7720909375,
+      "presupuesto_usado_total": 90,
+      "presupuesto_sin_usar": 180,
+      "recibido_por_nodo": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 18,
+        "N10": 0,
+        "N11": 16,
+        "N12": 16,
+        "N13": 16,
+        "N14": 18,
+        "N15": 6
+      },
+      "topes_totales_respetados": true
+    },
+    "concentrada|acumulada": {
+      "politica": "concentrada",
+      "lectura": "acumulada",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N01",
+            "N05"
+          ],
+          "disponibles": [
+            "N02",
+            "N03",
+            "N04",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N15",
+            "N13"
+          ],
+          "f_S (elementos cubiertos)": 145.57951999999997,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N15",
+              "ganancia": 5.5306125
+            },
+            {
+              "paso": 5,
+              "elegido": "N13",
+              "ganancia": 2.34792
+            }
+          ],
+          "topes_politica": {
+            "N11": 18,
+            "N14": 18,
+            "N09": 18,
+            "N15": 18,
+            "N13": 18
+          },
+          "reparto": {
+            "N11": 5,
+            "N14": 7,
+            "N09": 7,
+            "N15": 6,
+            "N13": 5
+          },
+          "utilidad_reparto": 88.5639528103483,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N02",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 13,
+            "N14": 11,
+            "N09": 11,
+            "N13": 13,
+            "N12": 18
+          },
+          "reparto": {
+            "N11": 3,
+            "N14": 5,
+            "N09": 4,
+            "N13": 4,
+            "N12": 14
+          },
+          "utilidad_reparto": 48.19411338155185,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N08",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 10,
+            "N14": 6,
+            "N09": 7,
+            "N13": 9,
+            "N12": 4
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 7,
+            "N13": 7,
+            "N12": 4
+          },
+          "utilidad_reparto": 19.45809204566155,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 156.2161582375617,
+      "utilidad_conjunta_total": 434.7720909375,
+      "presupuesto_usado_total": 90,
+      "presupuesto_sin_usar": 180,
+      "recibido_por_nodo": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 18,
+        "N10": 0,
+        "N11": 14,
+        "N12": 18,
+        "N13": 16,
+        "N14": 18,
+        "N15": 6
+      },
+      "topes_totales_respetados": true
+    },
+    "uniforme|acumulada": {
+      "politica": "uniforme",
+      "lectura": "acumulada",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N01",
+            "N05"
+          ],
+          "disponibles": [
+            "N02",
+            "N03",
+            "N04",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N15",
+            "N13"
+          ],
+          "f_S (elementos cubiertos)": 145.57951999999997,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N15",
+              "ganancia": 5.5306125
+            },
+            {
+              "paso": 5,
+              "elegido": "N13",
+              "ganancia": 2.34792
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "utilidad_reparto": 88.34432076711126,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N02",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "utilidad_reparto": 45.185247340636124,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N08",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 6
+          },
+          "utilidad_reparto": 20.928340078399486,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 154.45790818614688,
+      "utilidad_conjunta_total": 434.7720909375,
+      "presupuesto_usado_total": 90,
+      "presupuesto_sin_usar": 180,
+      "recibido_por_nodo": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 18,
+        "N10": 0,
+        "N11": 18,
+        "N12": 12,
+        "N13": 18,
+        "N14": 18,
+        "N15": 6
+      },
+      "topes_totales_respetados": true
+    },
+    "adaptativa|acumulada": {
+      "politica": "adaptativa",
+      "lectura": "acumulada",
+      "rondas": [
+        {
+          "ronda": 1,
+          "fallaron": [
+            "N01",
+            "N05"
+          ],
+          "disponibles": [
+            "N02",
+            "N03",
+            "N04",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N15",
+            "N13"
+          ],
+          "f_S (elementos cubiertos)": 145.57951999999997,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N15",
+              "ganancia": 5.5306125
+            },
+            {
+              "paso": 5,
+              "elegido": "N13",
+              "ganancia": 2.34792
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "reparto": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N15": 6,
+            "N13": 6
+          },
+          "utilidad_reparto": 88.34432076711126,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 2,
+          "fallaron": [
+            "N02",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 6,
+            "N14": 6,
+            "N09": 6,
+            "N13": 6,
+            "N12": 9
+          },
+          "reparto": {
+            "N11": 4,
+            "N14": 6,
+            "N09": 6,
+            "N13": 5,
+            "N12": 9
+          },
+          "utilidad_reparto": 47.46004616198274,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        },
+        {
+          "ronda": 3,
+          "fallaron": [
+            "N08",
+            "N15"
+          ],
+          "disponibles": [
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "N07",
+            "N09",
+            "N10",
+            "N11",
+            "N12",
+            "N13",
+            "N14"
+          ],
+          "seleccion": [
+            "N11",
+            "N14",
+            "N09",
+            "N13",
+            "N12"
+          ],
+          "f_S (elementos cubiertos)": 144.59628546875,
+          "ganancias_seleccion": [
+            {
+              "paso": 1,
+              "elegido": "N11",
+              "ganancia": 103.49000000000001
+            },
+            {
+              "paso": 2,
+              "elegido": "N14",
+              "ganancia": 24.27825
+            },
+            {
+              "paso": 3,
+              "elegido": "N09",
+              "ganancia": 9.932737499999998
+            },
+            {
+              "paso": 4,
+              "elegido": "N13",
+              "ganancia": 4.132513125
+            },
+            {
+              "paso": 5,
+              "elegido": "N12",
+              "ganancia": 2.76278484375
+            }
+          ],
+          "topes_politica": {
+            "N11": 8,
+            "N14": 6,
+            "N09": 6,
+            "N13": 7,
+            "N12": 9
+          },
+          "reparto": {
+            "N11": 4,
+            "N14": 6,
+            "N09": 6,
+            "N13": 5,
+            "N12": 9
+          },
+          "utilidad_reparto": 20.411791308467706,
+          "verificacion": {
+            "|S| <= k": true,
+            "S sin fallidos": true,
+            "sum x <= B": true,
+            "x <= tope de la politica": true
+          }
+        }
+      ],
+      "utilidad_reparto_total": 156.2161582375617,
+      "utilidad_conjunta_total": 434.7720909375,
+      "presupuesto_usado_total": 90,
+      "presupuesto_sin_usar": 180,
+      "recibido_por_nodo": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 0,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 18,
+        "N10": 0,
+        "N11": 14,
+        "N12": 18,
+        "N13": 16,
+        "N14": 18,
+        "N15": 6
+      },
+      "topes_totales_respetados": true
+    }
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 3.886200000124518,
+    "minimo": 3.4683000048971735,
+    "repeticiones": 5
+  }
+}

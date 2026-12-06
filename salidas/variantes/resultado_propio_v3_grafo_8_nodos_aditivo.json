@@ -1,0 +1,83 @@
+{
+  "variante": "3 - grafo (aditivo)",
+  "caso": "propio_v3_grafo_8_nodos_aditivo",
+  "N": 8,
+  "aristas": 7,
+  "B": 5,
+  "gamma": 0.5,
+  "grados": {
+    "N01": 3,
+    "N02": 1,
+    "N03": 2,
+    "N04": 0,
+    "N05": 3,
+    "N06": 2,
+    "N07": 3,
+    "N08": 0
+  },
+  "reparto": {
+    "N01": 1,
+    "N02": 0,
+    "N03": 0,
+    "N04": 1,
+    "N05": 2,
+    "N06": 1,
+    "N07": 0,
+    "N08": 0
+  },
+  "utilidad_agrupada": 154.5,
+  "utilidad_forma_original": 154.5,
+  "traza_reparto": [
+    {
+      "unidad": 1,
+      "nodo": "N06",
+      "ganancia_marginal": 33.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 33.0
+    },
+    {
+      "unidad": 2,
+      "nodo": "N01",
+      "ganancia_marginal": 31.5,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 64.5
+    },
+    {
+      "unidad": 3,
+      "nodo": "N05",
+      "ganancia_marginal": 30.5,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 95.0
+    },
+    {
+      "unidad": 4,
+      "nodo": "N05",
+      "ganancia_marginal": 30.5,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 125.5
+    },
+    {
+      "unidad": 5,
+      "nodo": "N04",
+      "ganancia_marginal": 29.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 154.5
+    }
+  ],
+  "hipotesis": {
+    "tablas u crecientes y cóncavas": true,
+    "h creciente y cóncava": true
+  },
+  "utilidad_dp": 154.5,
+  "voraz_igual_dp": true,
+  "restricciones": {
+    "sum x <= B": true,
+    "x <= tope": true
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 0.03309999738121405,
+    "minimo": 0.027199996111448854,
+    "repeticiones": 5
+  }
+}

@@ -1,0 +1,33 @@
+RESUMEN DE EXPERIMENTOS DE LAS VARIANTES (semilla 2026)
+
+Escalamiento (mediana de repeticiones; c, R² del ajuste t ≈ c·g y pendiente log-log):
+  V1 Khuller, variando N: 6 tamaños, teoría O(N²·τ), τ = O(N), R² = 0.9999, pendiente = 2.811
+  V1 enumeración parcial, variando N: 8 tamaños, teoría O(N⁵·τ), τ = O(N), R² = 0.9953, pendiente = 5.869
+  V2 rondas con fallas, variando T: 6 tamaños, teoría O(T·(N k τ + N + B log N)), R² = 0.9984, pendiente = 0.967
+  V3 aditivo, variando N: 6 tamaños, teoría O(N + |E| + B log N), R² = 0.9974, pendiente = 1.180
+  V3 competencia (heurística), variando N: 6 tamaños, teoría O(B(N+|E|) + I·N²·d_max), R² = 0.9998, pendiente = 1.833
+
+V1 voraz por razón solo: razón mínima 0.7857, media 0.9841, óptimo exacto en 190/300
+V1 Khuller: razón mínima 0.7857, media 0.9841, óptimo exacto en 190/300
+V1 enumeración parcial: razón mínima 1.0000, media 1.0000, óptimo exacto en 300/300
+
+V2 políticas en entrada_G2_red_15_nodos (lectura por_ronda; media ± desviación; veces que es la mejor de 200):
+  q = 0.0: concentrada 262.74±0.00 (0); uniforme 265.03±0.00 (200); adaptativa 265.03±0.00 (0)
+  q = 0.1: concentrada 271.28±6.86 (71); uniforme 271.76±6.11 (61); adaptativa 272.08±6.22 (68)
+  q = 0.2: concentrada 276.06±7.37 (115); uniforme 275.92±7.03 (21); adaptativa 276.40±7.10 (64)
+  q = 0.3: concentrada 279.84±8.02 (142); uniforme 279.34±7.92 (6); adaptativa 279.95±7.95 (52)
+  q = 0.4: concentrada 281.41±8.46 (152); uniforme 280.53±9.03 (0); adaptativa 281.48±8.53 (48)
+  q = 0.5: concentrada 280.36±11.95 (163); uniforme 277.70±14.81 (0); adaptativa 279.69±13.11 (37)
+V2 políticas en variante_2 (fallas aleatorias) (lectura por_ronda; media ± desviación; veces que es la mejor de 200):
+  q = 0.0: concentrada 389.00±0.00 (200); uniforme 286.00±0.00 (0); adaptativa 385.00±0.00 (0)
+  q = 0.1: concentrada 381.99±18.70 (101); uniforme 285.25±18.14 (0); adaptativa 390.29±17.74 (99)
+  q = 0.2: concentrada 373.19±29.69 (95); uniforme 278.37±29.13 (0); adaptativa 377.06±31.70 (105)
+  q = 0.3: concentrada 356.19±44.35 (98); uniforme 265.43±37.52 (0); adaptativa 354.94±46.15 (102)
+  q = 0.4: concentrada 339.62±52.12 (120); uniforme 246.90±43.72 (0); adaptativa 330.12±53.37 (80)
+  q = 0.5: concentrada 318.73±58.63 (131); uniforme 223.20±46.01 (0); adaptativa 299.79±61.36 (69)
+
+V3 competencia, voraz: razón mínima 0.6888, media 0.9858, óptimo exacto en 251/300
+V3 competencia, voraz + búsqueda local: razón mínima 0.6888, media 0.9936, óptimo exacto en 275/300
+V3 competencia, heurística completa: razón mínima 0.8182, media 0.9958, óptimo exacto en 280/300
+
+Tiempo total de los experimentos: 40.9 s

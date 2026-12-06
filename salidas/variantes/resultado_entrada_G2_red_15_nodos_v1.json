@@ -1,0 +1,233 @@
+{
+  "variante": "1 - costos de participación (Khuller et al., 1999)",
+  "caso": "entrada_G2_red_15_nodos_v1",
+  "P": 24,
+  "rondas": [
+    {
+      "ronda": 1,
+      "seleccion": [
+        "N05",
+        "N09",
+        "N14",
+        "N11",
+        "N15",
+        "N01"
+      ],
+      "origen": "voraz_por_razon",
+      "f_S": 145.99110040625,
+      "costo": 21,
+      "P": 24,
+      "valor_voraz_razon": 145.99110040625,
+      "mejor_individual": "N11",
+      "valor_mejor_individual": 103.49000000000001,
+      "traza": [
+        {
+          "paso": 1,
+          "candidato": "N05",
+          "ganancia": 82.60000000000001,
+          "costo": 2,
+          "razon": 41.300000000000004,
+          "agregado": true,
+          "gasto_acumulado": 2,
+          "utilidad_acumulada": 82.60000000000001
+        },
+        {
+          "paso": 2,
+          "candidato": "N09",
+          "ganancia": 37.95025,
+          "costo": 3,
+          "razon": 12.650083333333333,
+          "agregado": true,
+          "gasto_acumulado": 5,
+          "utilidad_acumulada": 120.55025
+        },
+        {
+          "paso": 3,
+          "candidato": "N14",
+          "ganancia": 14.3046,
+          "costo": 3,
+          "razon": 4.7682,
+          "agregado": true,
+          "gasto_acumulado": 8,
+          "utilidad_acumulada": 134.85485
+        },
+        {
+          "paso": 4,
+          "candidato": "N11",
+          "ganancia": 6.346693125,
+          "costo": 4,
+          "razon": 1.58667328125,
+          "agregado": true,
+          "gasto_acumulado": 12,
+          "utilidad_acumulada": 141.201543125
+        },
+        {
+          "paso": 5,
+          "candidato": "N15",
+          "ganancia": 3.90400875,
+          "costo": 6,
+          "razon": 0.650668125,
+          "agregado": true,
+          "gasto_acumulado": 18,
+          "utilidad_acumulada": 145.105551875
+        },
+        {
+          "paso": 6,
+          "candidato": "N01",
+          "ganancia": 0.88554853125,
+          "costo": 3,
+          "razon": 0.29518284375,
+          "agregado": true,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 7,
+          "candidato": "N13",
+          "ganancia": 1.2796935187500005,
+          "costo": 7,
+          "razon": 0.18281335982142863,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 8,
+          "candidato": "N07",
+          "ganancia": 0.592675059375,
+          "costo": 4,
+          "razon": 0.14816876484375,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 9,
+          "candidato": "N12",
+          "ganancia": 0.684685321875,
+          "costo": 5,
+          "razon": 0.136937064375,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 10,
+          "candidato": "N03",
+          "ganancia": 0.5430075046875,
+          "costo": 4,
+          "razon": 0.135751876171875,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 11,
+          "candidato": "N08",
+          "ganancia": 0.56457185625,
+          "costo": 5,
+          "razon": 0.11291437124999999,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 12,
+          "candidato": "N02",
+          "ganancia": 0.5524811296875,
+          "costo": 5,
+          "razon": 0.1104962259375,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 13,
+          "candidato": "N10",
+          "ganancia": 0.6161928609375,
+          "costo": 6,
+          "razon": 0.10269881015625,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 14,
+          "candidato": "N04",
+          "ganancia": 0.5491322859375,
+          "costo": 6,
+          "razon": 0.09152204765625,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        },
+        {
+          "paso": 15,
+          "candidato": "N06",
+          "ganancia": 0.571658934375,
+          "costo": 7,
+          "razon": 0.08166556205357144,
+          "agregado": false,
+          "gasto_acumulado": 21,
+          "utilidad_acumulada": 145.99110040625
+        }
+      ],
+      "reparto": {
+        "N05": 4,
+        "N09": 6,
+        "N14": 6,
+        "N11": 4,
+        "N15": 5,
+        "N01": 5
+      },
+      "utilidad_reparto": 95.95521727869641,
+      "verificacion": {
+        "costo <= P": true,
+        "sin repetidos y elegibles": true,
+        "sum x <= B": true,
+        "x_i <= restante": true,
+        "enumeración parcial: costo <= P": true,
+        "razon >= ½(1-1/e)": true,
+        "enumeración: razón >= 1-1/e": true
+      },
+      "enumeracion_parcial": {
+        "S": [
+          "N05",
+          "N09",
+          "N12",
+          "N14",
+          "N11",
+          "N15"
+        ],
+        "f": 146.27141018749998,
+        "costo": 23,
+        "inicios_de_3": 455
+      },
+      "optimo": {
+        "S_optimo": [
+          "N05",
+          "N09",
+          "N11",
+          "N12",
+          "N14",
+          "N15"
+        ],
+        "f_optimo": 146.27141018749998,
+        "subconjuntos_factibles": 4501,
+        "razon": 0.9980836324686373,
+        "cota_khuller": 0.31606027941427883,
+        "razon_enumeracion": 1.0
+      }
+    }
+  ],
+  "utilidad_conjunta_total": 145.99110040625,
+  "utilidad_reparto_total": 95.95521727869641,
+  "topes_respetados": true,
+  "todas_cumplen": true,
+  "N": 15,
+  "tiempo_ms": {
+    "mediana": 0.42270000267308205,
+    "minimo": 0.4138000003877096,
+    "repeticiones": 5
+  }
+}

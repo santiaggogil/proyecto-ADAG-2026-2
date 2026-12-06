@@ -1,0 +1,108 @@
+{
+  "variante": "3 - grafo (aditivo)",
+  "caso": "variante_3_aditivo",
+  "N": 10,
+  "aristas": 14,
+  "B": 8,
+  "gamma": 1.0,
+  "grados": {
+    "N01": 2,
+    "N02": 3,
+    "N03": 3,
+    "N04": 3,
+    "N05": 4,
+    "N06": 3,
+    "N07": 3,
+    "N08": 3,
+    "N09": 3,
+    "N10": 1
+  },
+  "reparto": {
+    "N01": 0,
+    "N02": 1,
+    "N03": 1,
+    "N04": 1,
+    "N05": 2,
+    "N06": 0,
+    "N07": 1,
+    "N08": 1,
+    "N09": 1,
+    "N10": 0
+  },
+  "utilidad_agrupada": 118.0,
+  "utilidad_forma_original": 118.0,
+  "traza_reparto": [
+    {
+      "unidad": 1,
+      "nodo": "N05",
+      "ganancia_marginal": 20.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 20.0
+    },
+    {
+      "unidad": 2,
+      "nodo": "N03",
+      "ganancia_marginal": 16.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 36.0
+    },
+    {
+      "unidad": 3,
+      "nodo": "N07",
+      "ganancia_marginal": 15.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 51.0
+    },
+    {
+      "unidad": 4,
+      "nodo": "N02",
+      "ganancia_marginal": 14.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 65.0
+    },
+    {
+      "unidad": 5,
+      "nodo": "N08",
+      "ganancia_marginal": 14.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 79.0
+    },
+    {
+      "unidad": 6,
+      "nodo": "N04",
+      "ganancia_marginal": 13.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 92.0
+    },
+    {
+      "unidad": 7,
+      "nodo": "N05",
+      "ganancia_marginal": 13.0,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 105.0
+    },
+    {
+      "unidad": 8,
+      "nodo": "N09",
+      "ganancia_marginal": 13.0,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 118.0
+    }
+  ],
+  "hipotesis": {
+    "tablas u crecientes y cóncavas": true,
+    "h creciente y cóncava": true
+  },
+  "utilidad_dp": 118.0,
+  "voraz_igual_dp": true,
+  "restricciones": {
+    "sum x <= B": true,
+    "x <= tope": true
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 0.04220000118948519,
+    "minimo": 0.036299999919719994,
+    "repeticiones": 5
+  }
+}

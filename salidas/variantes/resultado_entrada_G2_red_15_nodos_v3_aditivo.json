@@ -1,0 +1,272 @@
+{
+  "variante": "3 - grafo (aditivo)",
+  "caso": "entrada_G2_red_15_nodos_v3_aditivo",
+  "N": 15,
+  "aristas": 105,
+  "B": 30,
+  "gamma": 0.5,
+  "grados": {
+    "N01": 14,
+    "N02": 14,
+    "N03": 14,
+    "N04": 14,
+    "N05": 14,
+    "N06": 14,
+    "N07": 14,
+    "N08": 14,
+    "N09": 14,
+    "N10": 14,
+    "N11": 14,
+    "N12": 14,
+    "N13": 14,
+    "N14": 14,
+    "N15": 14
+  },
+  "reparto": {
+    "N01": 0,
+    "N02": 0,
+    "N03": 0,
+    "N04": 0,
+    "N05": 0,
+    "N06": 0,
+    "N07": 0,
+    "N08": 0,
+    "N09": 6,
+    "N10": 0,
+    "N11": 5,
+    "N12": 0,
+    "N13": 6,
+    "N14": 7,
+    "N15": 6
+  },
+  "utilidad_agrupada": 156.48396287244856,
+  "utilidad_forma_original": 156.48396287244856,
+  "traza_reparto": [
+    {
+      "unidad": 1,
+      "nodo": "N14",
+      "ganancia_marginal": 11.852816787575064,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 11.852816787575064
+    },
+    {
+      "unidad": 2,
+      "nodo": "N09",
+      "ganancia_marginal": 11.714187351463075,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 23.56700413903814
+    },
+    {
+      "unidad": 3,
+      "nodo": "N15",
+      "ganancia_marginal": 11.436928479239096,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 35.00393261827723
+    },
+    {
+      "unidad": 4,
+      "nodo": "N13",
+      "ganancia_marginal": 10.605151862567164,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 45.609084480844395
+    },
+    {
+      "unidad": 5,
+      "nodo": "N11",
+      "ganancia_marginal": 10.119948836175201,
+      "unidades_del_nodo": 1,
+      "utilidad_acumulada": 55.7290333170196
+    },
+    {
+      "unidad": 6,
+      "nodo": "N14",
+      "ganancia_marginal": 6.933453348649613,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 62.66248666566921
+    },
+    {
+      "unidad": 7,
+      "nodo": "N09",
+      "ganancia_marginal": 6.852360327027981,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 69.51484699269719
+    },
+    {
+      "unidad": 8,
+      "nodo": "N15",
+      "ganancia_marginal": 6.690174283784714,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 76.2050212764819
+    },
+    {
+      "unidad": 9,
+      "nodo": "N13",
+      "ganancia_marginal": 6.203616154054916,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 82.40863743053681
+    },
+    {
+      "unidad": 10,
+      "nodo": "N11",
+      "ganancia_marginal": 5.9197905783792,
+      "unidades_del_nodo": 2,
+      "utilidad_acumulada": 88.32842800891602
+    },
+    {
+      "unidad": 11,
+      "nodo": "N14",
+      "ganancia_marginal": 4.91936343892545,
+      "unidades_del_nodo": 3,
+      "utilidad_acumulada": 93.24779144784146
+    },
+    {
+      "unidad": 12,
+      "nodo": "N09",
+      "ganancia_marginal": 4.861827024435095,
+      "unidades_del_nodo": 3,
+      "utilidad_acumulada": 98.10961847227657
+    },
+    {
+      "unidad": 13,
+      "nodo": "N15",
+      "ganancia_marginal": 4.7467541954543835,
+      "unidades_del_nodo": 3,
+      "utilidad_acumulada": 102.85637266773095
+    },
+    {
+      "unidad": 14,
+      "nodo": "N13",
+      "ganancia_marginal": 4.401535708512248,
+      "unidades_del_nodo": 3,
+      "utilidad_acumulada": 107.2579083762432
+    },
+    {
+      "unidad": 15,
+      "nodo": "N11",
+      "ganancia_marginal": 4.200158257796001,
+      "unidades_del_nodo": 3,
+      "utilidad_acumulada": 111.4580666340392
+    },
+    {
+      "unidad": 16,
+      "nodo": "N14",
+      "ganancia_marginal": 3.815754727472986,
+      "unidades_del_nodo": 4,
+      "utilidad_acumulada": 115.27382136151219
+    },
+    {
+      "unidad": 17,
+      "nodo": "N09",
+      "ganancia_marginal": 3.771126017210144,
+      "unidades_del_nodo": 4,
+      "utilidad_acumulada": 119.04494737872234
+    },
+    {
+      "unidad": 18,
+      "nodo": "N15",
+      "ganancia_marginal": 3.6818685966844606,
+      "unidades_del_nodo": 4,
+      "utilidad_acumulada": 122.72681597540681
+    },
+    {
+      "unidad": 19,
+      "nodo": "N13",
+      "ganancia_marginal": 3.4140963351074083,
+      "unidades_del_nodo": 4,
+      "utilidad_acumulada": 126.14091231051421
+    },
+    {
+      "unidad": 20,
+      "nodo": "N11",
+      "ganancia_marginal": 3.257895849187462,
+      "unidades_del_nodo": 4,
+      "utilidad_acumulada": 129.39880815970167
+    },
+    {
+      "unidad": 21,
+      "nodo": "N14",
+      "ganancia_marginal": 3.1176986211766238,
+      "unidades_del_nodo": 5,
+      "utilidad_acumulada": 132.5165067808783
+    },
+    {
+      "unidad": 22,
+      "nodo": "N09",
+      "ganancia_marginal": 3.081234309817834,
+      "unidades_del_nodo": 5,
+      "utilidad_acumulada": 135.59774109069613
+    },
+    {
+      "unidad": 23,
+      "nodo": "N15",
+      "ganancia_marginal": 3.0083056871002505,
+      "unidades_del_nodo": 5,
+      "utilidad_acumulada": 138.6060467777964
+    },
+    {
+      "unidad": 24,
+      "nodo": "N13",
+      "ganancia_marginal": 2.7895198189475057,
+      "unidades_del_nodo": 5,
+      "utilidad_acumulada": 141.3955665967439
+    },
+    {
+      "unidad": 25,
+      "nodo": "N11",
+      "ganancia_marginal": 2.6618947291917365,
+      "unidades_del_nodo": 5,
+      "utilidad_acumulada": 144.05746132593563
+    },
+    {
+      "unidad": 26,
+      "nodo": "N14",
+      "ganancia_marginal": 2.63597662504612,
+      "unidades_del_nodo": 6,
+      "utilidad_acumulada": 146.69343795098175
+    },
+    {
+      "unidad": 27,
+      "nodo": "N09",
+      "ganancia_marginal": 2.6051464890806644,
+      "unidades_del_nodo": 6,
+      "utilidad_acumulada": 149.2985844400624
+    },
+    {
+      "unidad": 28,
+      "nodo": "N15",
+      "ganancia_marginal": 2.5434862171497636,
+      "unidades_del_nodo": 6,
+      "utilidad_acumulada": 151.84207065721216
+    },
+    {
+      "unidad": 29,
+      "nodo": "N13",
+      "ganancia_marginal": 2.3585054013570526,
+      "unidades_del_nodo": 6,
+      "utilidad_acumulada": 154.20057605856923
+    },
+    {
+      "unidad": 30,
+      "nodo": "N14",
+      "ganancia_marginal": 2.283386813879334,
+      "unidades_del_nodo": 7,
+      "utilidad_acumulada": 156.48396287244856
+    }
+  ],
+  "hipotesis": {
+    "tablas u crecientes y cóncavas": true,
+    "h creciente y cóncava": true
+  },
+  "utilidad_dp": 156.48396287244853,
+  "voraz_igual_dp": true,
+  "restricciones": {
+    "sum x <= B": true,
+    "x <= tope": true
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 0.14699999883305281,
+    "minimo": 0.13719999697059393,
+    "repeticiones": 5
+  }
+}

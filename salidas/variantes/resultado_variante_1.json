@@ -1,0 +1,242 @@
+{
+  "variante": "1 - costos de participación (Khuller et al., 1999)",
+  "caso": "variante_1",
+  "N": 10,
+  "W": 12,
+  "seleccion": [
+    "N01",
+    "N08",
+    "N05",
+    "N02"
+  ],
+  "f_S (elementos cubiertos)": 12.0,
+  "costo": 12,
+  "origen": "voraz_por_razon",
+  "voraz_por_razon": {
+    "S": [
+      "N01",
+      "N08",
+      "N05",
+      "N02"
+    ],
+    "f": 12.0
+  },
+  "mejor_individual": {
+    "nodo": "N05",
+    "f": 4.0
+  },
+  "traza": [
+    {
+      "paso": 1,
+      "candidato": "N01",
+      "ganancias_marginales": {
+        "N01": 3.0,
+        "N02": 3.0,
+        "N03": 3.0,
+        "N04": 1.0,
+        "N05": 4.0,
+        "N06": 2.0,
+        "N07": 3.0,
+        "N08": 3.0,
+        "N09": 2.0,
+        "N10": 4.0
+      },
+      "ganancia": 3.0,
+      "costo": 2,
+      "razon": 1.5,
+      "agregado": true,
+      "gasto_acumulado": 2,
+      "utilidad_acumulada": 3.0
+    },
+    {
+      "paso": 2,
+      "candidato": "N08",
+      "ganancias_marginales": {
+        "N02": 2.0,
+        "N03": 3.0,
+        "N04": 0.0,
+        "N05": 4.0,
+        "N06": 1.0,
+        "N07": 3.0,
+        "N08": 3.0,
+        "N09": 2.0,
+        "N10": 3.0
+      },
+      "ganancia": 3.0,
+      "costo": 2,
+      "razon": 1.5,
+      "agregado": true,
+      "gasto_acumulado": 4,
+      "utilidad_acumulada": 6.0
+    },
+    {
+      "paso": 3,
+      "candidato": "N05",
+      "ganancias_marginales": {
+        "N02": 2.0,
+        "N03": 2.0,
+        "N04": 0.0,
+        "N05": 4.0,
+        "N06": 1.0,
+        "N07": 2.0,
+        "N09": 1.0,
+        "N10": 2.0
+      },
+      "ganancia": 4.0,
+      "costo": 5,
+      "razon": 0.8,
+      "agregado": true,
+      "gasto_acumulado": 9,
+      "utilidad_acumulada": 10.0
+    },
+    {
+      "paso": 4,
+      "candidato": "N02",
+      "ganancias_marginales": {
+        "N02": 2.0,
+        "N03": 1.0,
+        "N04": 0.0,
+        "N06": 0.0,
+        "N07": 1.0,
+        "N09": 0.0,
+        "N10": 1.0
+      },
+      "ganancia": 2.0,
+      "costo": 3,
+      "razon": 0.6666666666666666,
+      "agregado": true,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    },
+    {
+      "paso": 5,
+      "candidato": "N03",
+      "ganancias_marginales": {
+        "N03": 0.0,
+        "N04": 0.0,
+        "N06": 0.0,
+        "N07": 0.0,
+        "N09": 0.0,
+        "N10": 0.0
+      },
+      "ganancia": 0.0,
+      "costo": 4,
+      "razon": 0.0,
+      "agregado": false,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    },
+    {
+      "paso": 6,
+      "candidato": "N04",
+      "ganancias_marginales": {
+        "N04": 0.0,
+        "N06": 0.0,
+        "N07": 0.0,
+        "N09": 0.0,
+        "N10": 0.0
+      },
+      "ganancia": 0.0,
+      "costo": 1,
+      "razon": 0.0,
+      "agregado": false,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    },
+    {
+      "paso": 7,
+      "candidato": "N06",
+      "ganancias_marginales": {
+        "N06": 0.0,
+        "N07": 0.0,
+        "N09": 0.0,
+        "N10": 0.0
+      },
+      "ganancia": 0.0,
+      "costo": 3,
+      "razon": 0.0,
+      "agregado": false,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    },
+    {
+      "paso": 8,
+      "candidato": "N07",
+      "ganancias_marginales": {
+        "N07": 0.0,
+        "N09": 0.0,
+        "N10": 0.0
+      },
+      "ganancia": 0.0,
+      "costo": 6,
+      "razon": 0.0,
+      "agregado": false,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    },
+    {
+      "paso": 9,
+      "candidato": "N09",
+      "ganancias_marginales": {
+        "N09": 0.0,
+        "N10": 0.0
+      },
+      "ganancia": 0.0,
+      "costo": 4,
+      "razon": 0.0,
+      "agregado": false,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    },
+    {
+      "paso": 10,
+      "candidato": "N10",
+      "ganancias_marginales": {
+        "N10": 0.0
+      },
+      "ganancia": 0.0,
+      "costo": 5,
+      "razon": 0.0,
+      "agregado": false,
+      "gasto_acumulado": 12,
+      "utilidad_acumulada": 12.0
+    }
+  ],
+  "verificacion": {
+    "costo <= W": true,
+    "sin repetidos": true,
+    "enumeración parcial: costo <= W": true,
+    "razon >= ½(1-1/e)": true,
+    "enumeración: razón >= 1-1/e": true
+  },
+  "enumeracion_parcial": {
+    "S": [
+      "N01",
+      "N02",
+      "N05",
+      "N08"
+    ],
+    "f": 12.0,
+    "costo": 12,
+    "inicios_de_3": 96
+  },
+  "optimo": {
+    "S_optimo": [
+      "N01",
+      "N02",
+      "N05",
+      "N08"
+    ],
+    "f_optimo": 12,
+    "subconjuntos_factibles": 215,
+    "razon": 1.0,
+    "cota_khuller": 0.31606027941427883,
+    "razon_enumeracion": 1.0
+  },
+  "todas_cumplen": true,
+  "tiempo_ms": {
+    "mediana": 0.06709999433951452,
+    "minimo": 0.05819999933009967,
+    "repeticiones": 5
+  }
+}
