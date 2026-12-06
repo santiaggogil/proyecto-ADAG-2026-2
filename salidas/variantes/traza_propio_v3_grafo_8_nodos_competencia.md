@@ -33,6 +33,6 @@ Voraz: {'N01': 1, 'N02': 0, 'N03': 0, 'N04': 1, 'N05': 2, 'N06': 1, 'N07': 0, 'N
 - ✅ sum x <= B
 - ✅ x <= tope
 
-Tiempo del algoritmo (sin verificación): mediana 0.4678 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 0.5132 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**

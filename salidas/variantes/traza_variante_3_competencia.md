@@ -29,6 +29,6 @@ Voraz: {'N01': 0, 'N02': 0, 'N03': 0, 'N04': 0, 'N05': 0, 'N06': 0, 'N07': 0, 'N
 - ✅ sum x <= B
 - ✅ x <= tope
 
-Tiempo del algoritmo (sin verificación): mediana 0.1515 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 0.1707 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**

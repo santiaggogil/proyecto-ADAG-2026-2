@@ -35,6 +35,6 @@ Enumeración parcial (garantía 1−1/e, 96 inicios de 3 nodos): {N01, N02, N05,
 - ✅ razon >= ½(1-1/e)
 - ✅ enumeración: razón >= 1-1/e
 
-Tiempo del algoritmo (sin verificación): mediana 0.0671 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 0.0640 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**

@@ -1280,8 +1280,8 @@
   },
   "todas_cumplen": true,
   "tiempo_ms": {
-    "mediana": 0.7077999980538152,
-    "minimo": 0.5487000016728416,
+    "mediana": 1.0483999940333888,
+    "minimo": 0.5407999997260049,
     "repeticiones": 5
   }
 }

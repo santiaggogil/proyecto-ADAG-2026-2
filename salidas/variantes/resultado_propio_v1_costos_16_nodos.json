@@ -404,8 +404,8 @@
   },
   "todas_cumplen": true,
   "tiempo_ms": {
-    "mediana": 0.13469999976223335,
-    "minimo": 0.12799999967683107,
+    "mediana": 0.17579999985173345,
+    "minimo": 0.1269000058528036,
     "repeticiones": 5
   }
 }

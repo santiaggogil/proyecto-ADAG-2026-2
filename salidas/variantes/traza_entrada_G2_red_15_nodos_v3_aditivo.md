@@ -50,6 +50,6 @@ U agrupada = 156.4840; U en la forma original = 156.4840; óptimo por DP = 156.4
 - ✅ sum x <= B
 - ✅ x <= tope
 
-Tiempo del algoritmo (sin verificación): mediana 0.1470 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 0.0940 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**

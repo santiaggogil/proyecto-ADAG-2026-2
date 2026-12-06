@@ -164,6 +164,6 @@ Reparto: {'N11': 5, 'N14': 6, 'N09': 6, 'N13': 5, 'N12': 8}  →  utilidad 93.33
 
 Recibido en total por nodo: {'N01': 0, 'N02': 0, 'N03': 0, 'N04': 0, 'N05': 0, 'N06': 0, 'N07': 0, 'N08': 0, 'N09': 18, 'N10': 0, 'N11': 16, 'N12': 16, 'N13': 16, 'N14': 18, 'N15': 6} (topes totales respetados: True)
 
-Tiempo del algoritmo (sin verificación): mediana 3.8862 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 3.9923 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**

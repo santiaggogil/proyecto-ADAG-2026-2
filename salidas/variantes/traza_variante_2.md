@@ -164,6 +164,6 @@ Reparto: {'N10': 3, 'N05': 1, 'N06': 1, 'N07': 1}  →  utilidad 196.0000
 
 Recibido en total por nodo: {'N01': 1, 'N02': 1, 'N03': 1, 'N04': 1, 'N05': 3, 'N06': 3, 'N07': 3, 'N08': 2, 'N09': 0, 'N10': 3} (topes totales respetados: True)
 
-Tiempo del algoritmo (sin verificación): mediana 0.7078 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 1.0484 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**

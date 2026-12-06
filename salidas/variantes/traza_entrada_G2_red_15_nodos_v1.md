@@ -46,6 +46,6 @@ Reparto de B (voraz de la Parte 1): {'N05': 4, 'N09': 6, 'N14': 6, 'N11': 4, 'N1
 - ✅ razon >= ½(1-1/e)
 - ✅ enumeración: razón >= 1-1/e
 
-Tiempo del algoritmo (sin verificación): mediana 0.4227 ms de 5 repeticiones (time.perf_counter).
+Tiempo del algoritmo (sin verificación): mediana 0.6342 ms de 5 repeticiones (time.perf_counter).
 
 **Todas las verificaciones cumplen: True**
