@@ -14,6 +14,15 @@ Khuller, Moss y Naor (1999): se calcula
   B) el mejor nodo individual que cabe en el presupuesto,
 y se devuelve el mejor de los dos. Garantía: f(S) >= ½(1 - 1/e)·OPT ≈ 0,316·OPT.
 
+Se implementa además la versión con ENUMERACIÓN PARCIAL (Khuller et al., 1999;
+análisis de Sviridenko, 2004), que el documento ofrece como alternativa:
+  * todos los subconjuntos factibles de 1 y 2 nodos son candidatos;
+  * cada subconjunto factible G de 3 nodos se completa con el voraz por razón;
+  * se devuelve el mejor candidato.  Garantía: f(S) >= (1 - 1/e)·OPT.
+Costo: C(N,3) = O(N³) inicios × completar con el voraz O(N²·τ) = O(N⁵·τ)
+(O(N⁶) con la cobertura probabilística). Mejor garantía a un costo mucho mayor;
+la comparación experimental está en experimentos_variantes.py.
+
 Función de eficiencia (τ = costo de una ganancia marginal = O(N)):
   A) cada iteración descarta o agrega un candidato  -> a lo sumo N iteraciones;
      cada iteración evalúa la ganancia de los restantes -> a lo sumo N·τ.
@@ -30,6 +39,7 @@ from .. import modelo, reparto
 from ..seleccion import TOLERANCIA
 
 COTA_KHULLER = 0.5 * (1.0 - 1.0 / math.e)   # ≈ 0.3161
+COTA_ENUMERACION = 1.0 - 1.0 / math.e       # ≈ 0.6321
 
 
 def _razon(g: float, c: int) -> float:
@@ -37,15 +47,21 @@ def _razon(g: float, c: int) -> float:
     return math.inf if c == 0 else g / c
 
 
-def voraz_por_razon(crear_estado, candidatos: list[int], costos: list[int], P: int):
+def voraz_por_razon(crear_estado, candidatos: list[int], costos: list[int], P: int, inicial=()):
     """
     Parte A de Khuller. crear_estado() devuelve un estado vacío con
     ganancia(v), agregar(v) y valor (por ejemplo, modelo.CoberturaProbabilistica).
+    inicial: nodos que ya están en la solución (los usa la enumeración parcial).
     Devuelve (S, valor, gasto, traza).
     """
     estado = crear_estado()
-    restantes = [v for v in candidatos if costos[v] <= P]   # los que no caben solos nunca sirven
-    gasto, S, traza = 0, [], []
+    S, gasto = [], 0
+    for v in inicial:
+        estado.agregar(v)
+        S.append(v)
+        gasto += costos[v]
+    restantes = [v for v in candidatos if v not in set(inicial) and gasto + costos[v] <= P]
+    traza = []
     paso = 0
     while restantes:                                         # <= N iteraciones
         paso += 1
@@ -94,6 +110,35 @@ def khuller(crear_estado, candidatos: list[int], costos: list[int], P: int):
             "valor_voraz_razon": val_a, "S_voraz_razon": S_a,
             "mejor_individual": v_b, "valor_mejor_individual": val_b,
             "traza": traza}
+
+
+def enumeracion_parcial(crear_estado, candidatos: list[int], costos: list[int], P: int):
+    """
+    Khuller et al. (1999) con enumeración parcial: garantía (1 - 1/e)·OPT.
+    Devuelve dict con S, valor, gasto y cuántos inicios de 3 nodos se completaron.
+    """
+    def valor(S):
+        e = crear_estado()
+        for v in S:
+            e.agregar(v)
+        return e.valor
+
+    mejor_S, mejor_val, inicios = [], 0.0, 0
+    for tam in (1, 2):                                       # candidatos pequeños, tal cual
+        for G in combinations(candidatos, tam):
+            if sum(costos[v] for v in G) <= P:
+                val = valor(G)
+                if val > mejor_val + TOLERANCIA:
+                    mejor_S, mejor_val = list(G), val
+    for G in combinations(candidatos, 3):                    # O(N³) inicios
+        if sum(costos[v] for v in G) > P:
+            continue
+        inicios += 1
+        S, val, _, _ = voraz_por_razon(crear_estado, candidatos, costos, P, inicial=G)   # O(N²·τ)
+        if val > mejor_val + TOLERANCIA:
+            mejor_S, mejor_val = S, val
+    return {"S": mejor_S, "valor": mejor_val, "gasto": sum(costos[v] for v in mejor_S),
+            "inicios_de_3": inicios}
 
 
 def fuerza_bruta_presupuesto(evaluar_f, candidatos: list[int], costos: list[int], P: int):
@@ -157,6 +202,11 @@ def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True, num_rond
                  "sin repetidos y elegibles": len(set(S)) == len(S) and set(S) <= set(elegibles),
                  "sum x <= B": sum(x) <= inst.B,
                  "x_i <= restante": all(0 <= xi <= antes[i] for xi, i in zip(x, S))}}
+        if verificar and len(elegibles) <= 40:
+            enum = enumeracion_parcial(crear, elegibles, inst.costo, P)
+            r["enumeracion_parcial"] = {"S": [inst.ids[i] for i in enum["S"]], "f": enum["valor"],
+                                        "costo": enum["gasto"], "inicios_de_3": enum["inicios_de_3"]}
+            r["verificacion"]["enumeración parcial: costo <= P"] = enum["gasto"] <= P
         if verificar and len(elegibles) <= 20:
             S_opt, f_opt, rev = fuerza_bruta_presupuesto(evaluar, elegibles, inst.costo, P)
             razon = sel["valor"] / f_opt if f_opt > 0 else 1.0
@@ -164,6 +214,10 @@ def ejecutar_rondas(inst, P: int | None = None, verificar: bool = True, num_rond
                            "subconjuntos_factibles": rev, "razon": razon,
                            "cota_khuller": COTA_KHULLER}
             r["verificacion"]["razon >= ½(1-1/e)"] = razon >= COTA_KHULLER - 1e-9
+            if "enumeracion_parcial" in r:
+                re_ = r["enumeracion_parcial"]["f"] / f_opt if f_opt > 0 else 1.0
+                r["optimo"]["razon_enumeracion"] = re_
+                r["verificacion"]["enumeración: razón >= 1-1/e"] = re_ >= COTA_ENUMERACION - 1e-9
         rondas.append(r)
     return {"variante": "1 - costos de participación (Khuller et al., 1999)",
             "caso": inst.nombre, "P": P, "rondas": rondas,
@@ -197,11 +251,20 @@ def ejecutar_caso(caso, verificar: bool = True):
                       "utilidad_acumulada": p["utilidad_acumulada"]} for p in sel["traza"]],
            "verificacion": {"costo <= W": sel["gasto"] <= caso.W,
                             "sin repetidos": len(set(sel["S"])) == len(sel["S"])}}
+    if verificar and caso.N <= 40:
+        enum = enumeracion_parcial(crear, list(range(caso.N)), caso.costos, caso.W)
+        res["enumeracion_parcial"] = {"S": [ids[i] for i in enum["S"]], "f": enum["valor"],
+                                      "costo": enum["gasto"], "inicios_de_3": enum["inicios_de_3"]}
+        res["verificacion"]["enumeración parcial: costo <= W"] = enum["gasto"] <= caso.W
     if verificar and caso.N <= 20:
         S_opt, f_opt, rev = fuerza_bruta_presupuesto(evaluar, list(range(caso.N)), caso.costos, caso.W)
         razon = sel["valor"] / f_opt if f_opt > 0 else 1.0
         res["optimo"] = {"S_optimo": [ids[i] for i in S_opt], "f_optimo": f_opt,
                          "subconjuntos_factibles": rev, "razon": razon, "cota_khuller": COTA_KHULLER}
         res["verificacion"]["razon >= ½(1-1/e)"] = razon >= COTA_KHULLER - 1e-9
+        if "enumeracion_parcial" in res:
+            re_ = res["enumeracion_parcial"]["f"] / f_opt if f_opt > 0 else 1.0
+            res["optimo"]["razon_enumeracion"] = re_
+            res["verificacion"]["enumeración: razón >= 1-1/e"] = re_ >= COTA_ENUMERACION - 1e-9
     res["todas_cumplen"] = all(res["verificacion"].values())
     return res

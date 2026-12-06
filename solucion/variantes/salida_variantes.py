@@ -47,13 +47,19 @@ def _traza_costos(res: dict) -> list[str]:
         L += ["", f"Parte A (voraz por razón): f = {_f(vr['f'])}", f"Parte B (mejor nodo individual): {mi_txt}",
               f"**Resultado de Khuller ({r['origen']}):** S = {{{', '.join(sel)}}}, f = {_f(f_s)}, "
               f"costo = {r.get('costo')}", ""]
+        if "enumeracion_parcial" in r:
+            e = r["enumeracion_parcial"]
+            L += [f"Enumeración parcial (garantía 1−1/e, {e['inicios_de_3']} inicios de 3 nodos): "
+                  f"{{{', '.join(e['S'])}}}, f = {_f(e['f'])}, costo = {e['costo']}", ""]
         if "reparto" in r:
             L += [f"Reparto de B (voraz de la Parte 1): {r['reparto']}  →  utilidad {_f(r['utilidad_reparto'])}", ""]
         if "optimo" in r:
             o = r["optimo"]
             L += [f"Óptimo por fuerza bruta ({o['subconjuntos_factibles']} subconjuntos factibles): "
                   f"{{{', '.join(o['S_optimo'])}}}, f = {_f(o['f_optimo'])}; razón = {_f(o['razon'])} "
-                  f"(cota ½(1−1/e) = {_f(o['cota_khuller'])})", ""]
+                  f"(cota ½(1−1/e) = {_f(o['cota_khuller'])})"
+                  + (f"; razón de la enumeración parcial = {_f(o['razon_enumeracion'])} (cota 1−1/e = 0.6321)"
+                     if "razon_enumeracion" in o else ""), ""]
         L += ["### Verificación", ""] + _verif(r["verificacion"]) + [""]
     return L
 
@@ -142,6 +148,8 @@ def resumen_consola(res: dict) -> str:
         r = res["rondas"][0] if "rondas" in res else res
         f_s = r.get("f_S (elementos cubiertos)", r.get("f_S"))
         extra = f"S = {{{', '.join(r['seleccion'])}}}, f = {_f(f_s)}, costo = {r.get('costo')}"
+        if "enumeracion_parcial" in r:
+            extra += f", enumeración parcial = {_f(r['enumeracion_parcial']['f'])}"
         if "optimo" in r:
             extra += f", óptimo = {_f(r['optimo']['f_optimo'])} (razón {_f(r['optimo']['razon'])})"
     elif v.startswith("2"):

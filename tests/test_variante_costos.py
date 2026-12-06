@@ -69,3 +69,34 @@ class TestVarianteCostos(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestEnumeracionParcial(unittest.TestCase):
+
+    def test_cota_1_menos_1_sobre_e_y_factibilidad(self):
+        rng = random.Random(13)
+        for _ in range(120):
+            N = rng.randint(3, 9)
+            coef, p = instancia(N, rng)
+            c = [rng.randint(1, 6) for _ in range(N)]
+            P = rng.randint(1, 15)
+            crear = lambda: modelo.CoberturaProbabilistica(coef, p)
+            res = costos.enumeracion_parcial(crear, list(range(N)), c, P)
+            self.assertLessEqual(sum(c[v] for v in res["S"]), P)
+            self.assertAlmostEqual(res["valor"], modelo.utilidad_conjunta(res["S"], coef, p), places=9)
+            _, f_opt, _ = costos.fuerza_bruta_presupuesto(
+                lambda S: modelo.utilidad_conjunta(S, coef, p), list(range(N)), c, P)
+            self.assertGreaterEqual(res["valor"] + 1e-9, costos.COTA_ENUMERACION * f_opt)
+
+    def test_optimos_de_hasta_tres_nodos_se_encuentran_exactos(self):
+        # Si el óptimo tiene a lo sumo 3 nodos, la enumeración lo revisa directamente.
+        rng = random.Random(14)
+        for _ in range(60):
+            N = rng.randint(3, 8)
+            conj = [set(rng.sample(range(15), rng.randint(1, 5))) for _ in range(N)]
+            c = [rng.randint(2, 5) for _ in range(N)]
+            P = rng.randint(2, 9)                        # a lo sumo 3 nodos caben (costo mínimo 2... hasta 4)
+            crear = lambda: modelo.CoberturaConjuntos(conj)
+            ev = lambda S: len(set().union(*(conj[i] for i in S))) if S else 0
+            S_opt, f_opt, _ = costos.fuerza_bruta_presupuesto(ev, list(range(N)), c, P)
+            if len(S_opt) <= 3:
+                self.assertEqual(costos.enumeracion_parcial(crear, list(range(N)), c, P)["valor"], f_opt)
