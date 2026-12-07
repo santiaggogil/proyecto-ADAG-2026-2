@@ -159,6 +159,28 @@ def voraz_competitivo(coef, vecinos, gamma, topes, B):
             s[k] += 1
         traza.append({"unidad": unidad, "ganancias_netas": ganancias,
                       "nodo": mejor_i, "ganancia_neta": mejor_g})
+
+    # Regla 1: pasar una unidad de un nodo a un vecino si sube la utilidad total
+    mejoro = True
+    while mejoro:
+        mejoro = False
+        mejor_mejora, mejor_par = TOL, None
+        for i in range(n):
+            for j in vecinos[i]:
+                if x[i] > 0 and x[j] < topes[j]:
+                    mejora = delta_traslado(i, j, x, s, coef, vecinos, gamma, B)
+                    if mejora > mejor_mejora:
+                        mejor_mejora, mejor_par = mejora, (i, j)
+        if mejor_par is not None:
+            i, j = mejor_par
+            x[i] -= 1
+            x[j] += 1
+            for k in vecinos[i]:
+                s[k] -= 1
+            for k in vecinos[j]:
+                s[k] += 1
+            mejoro = True
+            traza.append({"unidad": "regla 1", "ganancias_netas": {}, "nodo": j, "ganancia_neta": mejor_mejora})
     return x, s, traza
 
 

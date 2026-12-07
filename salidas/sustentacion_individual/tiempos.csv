@@ -1,0 +1,3 @@
+caso,variante,N,tiempo_mediana_ms,repeticiones,todas_cumplen
+variante_3_aditivo,3 - grafo (aditivo),50,0.2324,5,True
+variante_3_competencia,3 - grafo (competencia),50,23.6321,5,True

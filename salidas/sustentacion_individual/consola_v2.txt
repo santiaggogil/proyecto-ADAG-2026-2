@@ -1,0 +1,5 @@
+[variante_2] Variante 2 - T rondas con fallas
+  utilidad por política (por_ronda): concentrada = 4198.0000; uniforme = 3760.0000; adaptativa = 4697.0000
+  tiempo = 2539.5621 ms; verificaciones: OK
+
+Resultados escritos en: salidas\sustentacion_individual

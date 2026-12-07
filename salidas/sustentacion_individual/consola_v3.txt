@@ -1,0 +1,9 @@
+[variante_3_aditivo] Variante 3 - grafo (aditivo)
+  reparto {'N01': 1, 'N02': 2, 'N03': 0, 'N04': 3, 'N05': 2, 'N06': 2, 'N07': 2, 'N08': 2, 'N09': 0, 'N10': 0, 'N11': 2, 'N12': 2, 'N13': 1, 'N14': 1, 'N15': 1, 'N16': 0, 'N17': 1, 'N18': 4, 'N19': 1, 'N20': 0, 'N21': 1, 'N22': 2, 'N23': 0, 'N24': 1, 'N25': 2, 'N26': 1, 'N27': 0, 'N28': 1, 'N29': 1, 'N30': 0, 'N31': 2, 'N32': 2, 'N33': 2, 'N34': 1, 'N35': 0, 'N36': 1, 'N37': 2, 'N38': 1, 'N39': 3, 'N40': 1, 'N41': 2, 'N42': 2, 'N43': 2, 'N44': 2, 'N45': 0, 'N46': 1, 'N47': 2, 'N48': 0, 'N49': 1, 'N50': 0}, U = 5797.0000
+  tiempo = 0.2324 ms; verificaciones: OK
+
+[variante_3_competencia] Variante 3 - grafo (competencia)
+  voraz U = 887.7500, heurística U = 887.7500
+  tiempo = 23.6321 ms; verificaciones: OK
+
+Resultados escritos en: salidas\sustentacion_individual

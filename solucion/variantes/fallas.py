@@ -86,6 +86,33 @@ def simular_general(N: int, crear_estado, ganancia_nodo, tope, k: int, B: int, T
         disponibles = [i for i in range(N) if not fallo[t][i] and restante[i] >= 1]
         estado = crear_estado()
         S, traza_sel = seleccion.voraz(estado, disponibles, min(k, len(disponibles)))
+
+        # Regla 1: cambiar un participante por otro disponible si sube la utilidad de la ronda
+        def utilidad_ronda(grupo):
+            topes_g = [tope_ronda(politica, tope[i], restante[i], T, T - t) for i in grupo]
+            base = [recibido[i] if lectura == "acumulada" else 0 for i in grupo]
+            gan = lambda idx, x: ganancia_nodo(grupo[idx], base[idx] + x)
+            return reparto.voraz_monticulo(gan, topes_g, B)[1]
+
+        mejoro = True
+        while mejoro:
+            mejoro = False
+            mejor_S, mejor_u = S, utilidad_ronda(S)
+            for sale in S:
+                for entra in disponibles:
+                    if entra not in S:
+                        nuevo = [v for v in S if v != sale] + [entra]
+                        u = utilidad_ronda(nuevo)
+                        if u > mejor_u + seleccion.TOLERANCIA:
+                            mejor_S, mejor_u, nodo_entra = nuevo, u, entra
+            if mejor_S != S:
+                S = mejor_S
+                mejoro = True
+                traza_sel.append({"paso": "regla 1", "elegido": nodo_entra, "ganancia_elegida": mejor_u})
+        estado = crear_estado()
+        for v in S:
+            estado.agregar(v)
+
         topes = [tope_ronda(politica, tope[i], restante[i], T, T - t) for i in S]
         if lectura == "por_ronda":
             ganancia = lambda idx, x, S=S: ganancia_nodo(S[idx], x)
